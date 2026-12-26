@@ -137,7 +137,7 @@
     color: var(--ink, currentColor);
     transform-origin: 50% 92%;
     user-select: none;
-    animation: idle 3.6s ease-in-out infinite;
+    animation: idle calc(var(--dur, .86s) * 3.4) ease-in-out infinite;
     animation-delay: calc(var(--i, 0) * -0.55s);
   }
   .digit svg {
@@ -162,31 +162,104 @@
   .animal .thin { stroke-width: 1.7; }
   .animal .eye { animation: blinkDot 4.6s infinite; }
 
-  .digit.jump { animation: dance .86s cubic-bezier(.3, 1.35, .5, 1); animation-delay: 0s; }
+  /* each animal has its own dance rhythm */
+  .digit.jump {
+    animation-delay: 0s;
+    animation-duration: var(--dur, .86s);
+    animation-timing-function: cubic-bezier(.3, 1.35, .5, 1);
+  }
+  .digit.m-sway.jump { animation-name: danceSway; }
+  .digit.m-hop.jump { animation-name: danceHop; }
+  .digit.m-swoop.jump { animation-name: danceSwoop; }
+
   .digit.jump .tail {
-    animation: tailWag .86s ease-in-out;
+    animation: tailWag calc(var(--dur, .86s) * .9) ease-in-out;
     transform-box: fill-box;
     transform-origin: 80% 75%;
   }
+  .digit.jump .ear {
+    animation: earWiggle calc(var(--dur, .86s) * .85) ease-in-out;
+    transform-box: fill-box;
+    transform-origin: 50% 90%;
+  }
+  .digit.jump .wing {
+    animation: wingFlap calc(var(--dur, .86s) * .4) ease-in-out 2 alternate;
+    transform-box: fill-box;
+    transform-origin: 75% 75%;
+  }
+  .digit.jump .limb {
+    animation: limbKick calc(var(--dur, .86s) * .35) ease-in-out 2 alternate;
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+  }
+  .digit.jump .whisker {
+    animation: whiskerTwitch calc(var(--dur, .86s) * .6) ease-in-out;
+    transform-box: fill-box;
+    transform-origin: 20% 50%;
+  }
+  .digit.jump .shell {
+    animation: shellSway calc(var(--dur, .86s) * .9) ease-in-out;
+    transform-box: fill-box;
+    transform-origin: 60% 80%;
+  }
+
   @keyframes idle {
     0%, 100% { transform: translateY(0) rotate(0); }
     50% { transform: translateY(-1.6px) rotate(1.4deg); }
   }
-  @keyframes dance {
-    0%   { transform: translateY(0) rotate(0) scale(1); }
-    14%  { transform: translateY(-11px) rotate(-8deg) scale(1.06); }
-    28%  { transform: translateY(-1px) rotate(-3deg) scale(.98); }
-    42%  { transform: translateY(-11px) rotate(8deg) scale(1.06); }
-    56%  { transform: translateY(0) rotate(3deg) scale(.97); }
-    70%  { transform: translateY(-7px) rotate(-4deg) scale(1.04); }
-    85%  { transform: translateY(0) rotate(1deg) scale(1); }
-    100% { transform: translateY(0) rotate(0) scale(1); }
+  @keyframes danceSway {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    20% { transform: translateY(-5px) rotate(-6deg); }
+    40% { transform: translateY(0) rotate(3deg); }
+    60% { transform: translateY(-6px) rotate(6deg); }
+    80% { transform: translateY(0) rotate(-3deg); }
+  }
+  @keyframes danceHop {
+    0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+    14% { transform: translateY(-12px) rotate(-5deg) scale(1.05); }
+    28% { transform: translateY(0) rotate(0) scale(.94); }
+    42% { transform: translateY(-11px) rotate(5deg) scale(1.05); }
+    56% { transform: translateY(0) rotate(0) scale(.95); }
+    70% { transform: translateY(-6px) rotate(-3deg) scale(1.02); }
+    84% { transform: translateY(0) rotate(0) scale(.99); }
+  }
+  @keyframes danceSwoop {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    18% { transform: translate(-2px, -8px) rotate(-10deg); }
+    36% { transform: translate(0, -1px) rotate(2deg); }
+    54% { transform: translate(2px, -9px) rotate(10deg); }
+    72% { transform: translate(0, 0) rotate(-2deg); }
   }
   @keyframes tailWag {
     0%, 100% { transform: rotate(0); }
     25% { transform: rotate(-16deg); }
     50% { transform: rotate(12deg); }
     75% { transform: rotate(-8deg); }
+  }
+  @keyframes earWiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-12deg); }
+    50% { transform: rotate(8deg); }
+    75% { transform: rotate(-6deg); }
+  }
+  @keyframes wingFlap {
+    0% { transform: rotate(0) scaleY(1); }
+    100% { transform: rotate(-12deg) scaleY(.55); }
+  }
+  @keyframes limbKick {
+    0% { transform: rotate(0); }
+    100% { transform: rotate(16deg); }
+  }
+  @keyframes whiskerTwitch {
+    0%, 100% { transform: rotate(0); }
+    30% { transform: rotate(8deg); }
+    60% { transform: rotate(-6deg); }
+    80% { transform: rotate(4deg); }
+  }
+  @keyframes shellSway {
+    0%, 100% { transform: rotate(0); }
+    35% { transform: rotate(-6deg); }
+    70% { transform: rotate(5deg); }
   }
   @keyframes blinkDot {
     0%, 92%, 100% { opacity: 1; }
@@ -230,7 +303,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .digit, .mascot, .digit.jump, .mascot.jump { animation: none; }
-    .digit.jump .tail, .mascot.jump .tail { animation: none; }
+    .digit.jump .tail, .digit.jump .ear, .digit.jump .wing,
+    .digit.jump .limb, .digit.jump .whisker, .digit.jump .shell,
+    .mascot.jump .tail { animation: none; }
     .animal .eye { animation: none; }
   }
 
@@ -338,97 +413,115 @@
     '9': 'M46 32 C46 20 40 14 32 14 C23 14 18 20 18 27 C18 35 24 40 32 40 C40 40 46 36 46 32 Z M46 32 C46 47 38 62 20 60'
   };
 
-  /* 头部与肢体的通用坐标：头部在数字右上，四足/尾巴在底部与左侧 */
+  /* 头部与肢体的通用坐标：头部在数字右上，四肢/尾巴在底部与左侧 */
   var HEAD = '<circle cx="52" cy="18" r="6.4"/>' +
              '<path d="M45 23 Q48 21 49.5 19" class="thin"/>';
 
   var LEGS4 =
-    '<path d="M23 58 C21 64 20 69 19 72.5"/>' +
-    '<path d="M18.5 72.8 h4"/>' +
-    '<path d="M42 58 C44 64 45 69 46 72.5"/>' +
-    '<path d="M45.5 72.8 h4"/>' +
-    '<path d="M39 58 C41 64 42 69 43 72.5"/>' +
-    '<path d="M42.5 72.8 h4"/>' +
-    '<path d="M26 58 C24.5 64 23.5 69 22.5 72.5"/>' +
-    '<path d="M22 72.8 h4"/>';
+    '<path class="limb" d="M23 58 C21 64 20 69 19 72.5"/>' +
+    '<path class="limb thin" d="M18.5 72.8 h4"/>' +
+    '<path class="limb" d="M42 58 C44 64 45 69 46 72.5"/>' +
+    '<path class="limb thin" d="M45.5 72.8 h4"/>' +
+    '<path class="limb" d="M39 58 C41 64 42 69 43 72.5"/>' +
+    '<path class="limb thin" d="M42.5 72.8 h4"/>' +
+    '<path class="limb" d="M26 58 C24.5 64 23.5 69 22.5 72.5"/>' +
+    '<path class="limb thin" d="M22 72.8 h4"/>';
 
-  /* 七种动物：蚂蚁 / 蜜蜂 / 熊猫 / 羚羊 / 狗 / 龙（中国猫负责吉祥物） */
-  var ANIMALS = [
-    {
-      name: 'panda', zh: '熊猫', ink: '#55607a',
+  /* 数字 0-9 各绑定一种动物，凸显数字与动物的关联 */
+  var ANIMALS = {
+    '0': {
+      name: 'snail', zh: '蜗牛', ink: '#9b6fb0', dur: '1.25s', motion: 'sway',
       extras: HEAD +
-        '<circle class="solid" cx="47.5" cy="12.5" r="2.7"/>' +
-        '<circle class="solid" cx="57" cy="12.5" r="2.7"/>' +
-        '<ellipse class="solid eye" cx="50" cy="18" rx="1.9" ry="2.4"/>' +
-        '<ellipse class="solid eye" cx="54.5" cy="18" rx="1.9" ry="2.4"/>' +
-        '<circle class="solid" cx="52.3" cy="21.6" r="0.95"/>' +
-        '<path d="M23 58 C21 64 20 68 19 71"/>' +
-        '<ellipse class="paw" cx="18.2" cy="72" rx="3.6" ry="2.2"/>' +
-        '<path d="M42 58 C44 64 45 68 46 71"/>' +
-        '<ellipse class="paw" cx="46.8" cy="72" rx="3.6" ry="2.2"/>' +
-        '<path d="M39 58 C41 64 42 68 43 71"/>' +
-        '<ellipse class="paw" cx="43.8" cy="72" rx="3.6" ry="2.2"/>' +
-        '<path d="M26 58 C24.5 64 23.5 68 22.5 71"/>' +
-        '<ellipse class="paw" cx="21.8" cy="72" rx="3.6" ry="2.2"/>' +
-        '<circle class="tail" cx="10.5" cy="50" r="2.6"/>'
+        '<path d="M49.5 12 C48 7 47 4 46 1.5" class="whisker thin"/>' +
+        '<circle class="solid whisker" cx="45.8" cy="1" r="1.1"/>' +
+        '<path d="M55 12 C55.5 7 56.5 4 57.5 1.5" class="whisker thin"/>' +
+        '<circle class="solid whisker" cx="57.8" cy="1" r="1.1"/>' +
+        '<circle class="solid eye" cx="55" cy="17.2" r="0.95"/>' +
+        '<path d="M52 21.3 Q54 22.8 56 21.3" class="thin"/>' +
+        '<path class="shell" d="M20 22 C14 15 6 17 5 25 C4 33 12 38 20 35 C27 32 28 23 22 20 C17 18 12 21 13 26 C14 30 18 30 20 27"/>' +
+        '<path class="tail" d="M16 54 C8 58 4 56 3 51"/>'
     },
-    {
-      name: 'ant', zh: '蚂蚁', ink: '#8a5a2b',
+    '1': {
+      name: 'ant', zh: '蚂蚁', ink: '#8a5a2b', dur: '.8s', motion: 'sway',
       extras: HEAD +
-        '<path d="M50 12 L48 6 L44.5 4" class="thin"/>' +
-        '<circle class="solid" cx="44" cy="3.8" r="1.1"/>' +
-        '<path d="M55 12 L57 6 L60.5 4" class="thin"/>' +
-        '<circle class="solid" cx="61" cy="3.8" r="1.1"/>' +
-        '<circle class="solid" cx="55" cy="17.2" r="0.95"/>' +
+        '<path d="M50 12 L48 6 L44.5 4" class="whisker thin"/>' +
+        '<circle class="solid whisker" cx="44" cy="3.8" r="1.1"/>' +
+        '<path d="M55 12 L57 6 L60.5 4" class="whisker thin"/>' +
+        '<circle class="solid whisker" cx="61" cy="3.8" r="1.1"/>' +
+        '<circle class="solid eye" cx="55" cy="17.2" r="0.95"/>' +
         '<path d="M56 21.5 Q58 23 59.8 21.8" class="thin"/>' +
-        '<path d="M20 28 L13 24" class="thin"/>' +
-        '<path d="M19 42 L10.5 42" class="thin"/>' +
-        '<path d="M21 55 L14 60" class="thin"/>' +
-        '<path d="M44 28 L50 25" class="thin"/>' +
-        '<path d="M45 40 L52 39" class="thin"/>' +
-        '<path d="M43 53 L50 57" class="thin"/>' +
+        '<path class="limb" d="M20 28 L13 24"/>' +
+        '<path class="limb" d="M19 42 L10.5 42"/>' +
+        '<path class="limb" d="M21 55 L14 60"/>' +
+        '<path class="limb" d="M44 28 L50 25"/>' +
+        '<path class="limb" d="M45 40 L52 39"/>' +
+        '<path class="limb" d="M43 53 L50 57"/>' +
         '<ellipse class="tail" cx="11.5" cy="53" rx="4.4" ry="5.6" transform="rotate(28 11.5 53)"/>'
     },
-    {
-      name: 'bee', zh: '蜜蜂', ink: '#c98a12',
+    '2': {
+      name: 'swallow', zh: '燕子', ink: '#2f6fb3', dur: '.72s', motion: 'swoop',
       extras: HEAD +
-        '<path d="M49 12 Q47 6.5 44 4" class="thin"/>' +
-        '<circle class="solid" cx="43.6" cy="3.8" r="1.1"/>' +
-        '<path d="M55 12 Q57 6.5 60 4" class="thin"/>' +
-        '<circle class="solid" cx="60.4" cy="3.8" r="1.1"/>' +
-        '<circle class="solid" cx="55" cy="17.2" r="0.95"/>' +
+        '<path d="M58 17.2 L63.2 19.4 L58 20.6" class="thin"/>' +
+        '<circle class="solid eye" cx="54.8" cy="17.2" r="0.95"/>' +
+        '<path class="wing" d="M43 15 C35 4 24 1 14 5 C25 7 35 12 42 20"/>' +
+        '<path class="wing" d="M41 26 C31 33 21 36 12 33 C23 32 33 28 40 22"/>' +
+        '<path class="tail" d="M16 50 C9 52 5 48 2 42"/>' +
+        '<path class="tail" d="M16 52 C10 55 7 58 3 58"/>'
+    },
+    '3': {
+      name: 'bee', zh: '蜜蜂', ink: '#c98a12', dur: '.68s', motion: 'swoop',
+      extras: HEAD +
+        '<path d="M49 12 Q47 6.5 44 4" class="whisker thin"/>' +
+        '<circle class="solid whisker" cx="43.6" cy="3.8" r="1.1"/>' +
+        '<path d="M55 12 Q57 6.5 60 4" class="whisker thin"/>' +
+        '<circle class="solid whisker" cx="60.4" cy="3.8" r="1.1"/>' +
+        '<circle class="solid eye" cx="55" cy="17.2" r="0.95"/>' +
         '<path d="M56.5 21.5 Q58.5 22.5 60 21" class="thin"/>' +
         '<ellipse class="wing" cx="39" cy="7.5" rx="8" ry="3.6" transform="rotate(-24 39 7.5)"/>' +
         '<ellipse class="wing" cx="29" cy="6.5" rx="7" ry="3.2" transform="rotate(-12 29 6.5)"/>' +
-        '<path d="M20 38 L14 41" class="thin"/>' +
-        '<path d="M20 48 L13 52" class="thin"/>' +
-        '<path d="M22 57 L16 63" class="thin"/>' +
-        '<path d="M44 38 L50 35" class="thin"/>' +
-        '<path d="M45 48 L52 46" class="thin"/>' +
-        '<path d="M43 57 L49 62" class="thin"/>' +
+        '<path class="limb" d="M20 38 L14 41"/>' +
+        '<path class="limb" d="M20 48 L13 52"/>' +
+        '<path class="limb" d="M22 57 L16 63"/>' +
+        '<path class="limb" d="M44 38 L50 35"/>' +
+        '<path class="limb" d="M45 48 L52 46"/>' +
+        '<path class="limb" d="M43 57 L49 62"/>' +
         '<path class="tail" d="M17 52 C10 56 6.5 58 4 60"/>' +
         '<path d="M4 60 L1 62.5 L5 62.2 Z" class="solid"/>'
     },
-    {
-      name: 'antelope', zh: '羚羊', ink: '#a36b38',
+    '4': {
+      name: 'antelope', zh: '羚羊', ink: '#a36b38', dur: '.92s', motion: 'hop',
       extras: HEAD +
         '<path d="M49 13 C45 5 39 2 34 5"/>' +
         '<path d="M54 12 C53 4 47 0 41 1"/>' +
         '<path d="M45.5 8 l-2 1.4 M42 4.5 l-2 1.6 M51 6 l-2 .4" class="thin"/>' +
-        '<path d="M57 14 C61 13 62.5 15 61.5 17 C59.5 18 57 17 56 16" class="thin"/>' +
-        '<circle class="solid" cx="55" cy="17.2" r="0.95"/>' +
+        '<path class="ear thin" d="M57 14 C61 13 62.5 15 61.5 17 C59.5 18 57 17 56 16"/>' +
+        '<circle class="solid eye" cx="55" cy="17.2" r="0.95"/>' +
         '<path d="M56.5 21.5 Q58.5 22.8 60.5 21.3" class="thin"/>' +
-        '<path d="M24 58 C21 65 20 70 19 73"/>' +
-        '<path d="M28 58 C26 65 25 70 24 73"/>' +
-        '<path d="M40 58 C42 65 43 70 44 73"/>' +
-        '<path d="M44 58 C46 65 47 70 48 73"/>' +
+        '<path class="limb" d="M24 58 C21 65 20 70 19 73"/>' +
+        '<path class="limb" d="M28 58 C26 65 25 70 24 73"/>' +
+        '<path class="limb" d="M40 58 C42 65 43 70 44 73"/>' +
+        '<path class="limb" d="M44 58 C46 65 47 70 48 73"/>' +
         '<path d="M17 73 h4 M22 73 h4 M42 73 h4 M46 73 h4" class="thin"/>' +
         '<path class="tail thin" d="M17 46 C11 42 10 38 12 34"/>'
     },
-    {
-      name: 'dog', zh: '狗', ink: '#3f7fd6',
+    '5': {
+      name: 'cat', zh: '中国猫', ink: '#e07a1f', dur: '.86s', motion: 'sway',
       extras: HEAD +
-        '<path d="M47.5 13.5 C43 14 42 20 44 24 C46 27 49.5 25.5 50 22"/>' +
+        '<path class="ear" d="M46.5 13 L47.5 6.5 L52 11"/>' +
+        '<path class="ear" d="M53.5 10.5 L58 6.5 L58.5 13.5"/>' +
+        '<path d="M49.5 15 l1.5 1.2 M54 15 l-1.5 1.2" class="thin"/>' +
+        '<circle class="solid eye" cx="54.6" cy="17.3" r="0.95"/>' +
+        '<circle class="solid" cx="52.3" cy="21.4" r="0.95"/>' +
+        '<path class="whisker thin" d="M58 19 L63 17"/>' +
+        '<path class="whisker thin" d="M58 21 L63.5 21.5"/>' +
+        '<path class="whisker thin" d="M57.5 23 L62 25.5"/>' +
+        LEGS4 +
+        '<path class="tail" d="M16 52 C8 56 3 49 5 41 C6.5 35.5 12 37 11.5 42"/>'
+    },
+    '6': {
+      name: 'dog', zh: '狗', ink: '#3f7fd6', dur: '.85s', motion: 'hop',
+      extras: HEAD +
+        '<path class="ear" d="M47.5 13.5 C43 14 42 20 44 24 C46 27 49.5 25.5 50 22"/>' +
         '<path d="M57.5 19.5 C61 19.8 61.5 23 58 23.2" class="thin"/>' +
         '<circle class="solid" cx="59.2" cy="21.4" r="1.15"/>' +
         '<circle class="solid eye" cx="54.6" cy="17.2" r="1"/>' +
@@ -437,30 +530,58 @@
         LEGS4 +
         '<path class="tail" d="M16.5 50 C10 46 8 40 11 34"/>'
     },
-    {
-      name: 'dragon', zh: '龙', ink: '#d24a34',
+    '7': {
+      name: 'dragon', zh: '龙', ink: '#d24a34', dur: '.8s', motion: 'swoop',
       extras: HEAD +
         '<path d="M49 13 C46 8 43 5 39 4"/>' +
         '<path d="M44 7 L40 7" class="thin"/>' +
         '<path d="M54 12 C53 7 50 4 46 2"/>' +
         '<path d="M50 5 L46 4" class="thin"/>' +
-        '<path d="M57.5 19 C61.5 17.5 62.8 13.5 61.8 9.5" class="thin"/>' +
-        '<path d="M58 22 C61.8 23 63.6 27 63 31" class="thin"/>' +
+        '<path class="whisker thin" d="M57.5 19 C61.5 17.5 62.8 13.5 61.8 9.5"/>' +
+        '<path class="whisker thin" d="M58 22 C61.8 23 63.6 27 63 31"/>' +
         '<circle class="solid eye" cx="54.8" cy="17.2" r="1"/>' +
-        '<path d="M24 58 C20 64 19 68 17 71"/>' +
-        '<path d="M17 71 L14 73 M17 71 L17 74 M17 71 L20 73" class="thin"/>' +
-        '<path d="M42 58 C46 64 47 68 49 71"/>' +
-        '<path d="M49 71 L46 73 M49 71 L49 74 M49 71 L52 73" class="thin"/>' +
+        '<path class="limb" d="M24 58 C20 64 19 68 17 71"/>' +
+        '<path class="limb thin" d="M17 71 L14 73 M17 71 L17 74 M17 71 L20 73"/>' +
+        '<path class="limb" d="M42 58 C46 64 47 68 49 71"/>' +
+        '<path class="limb thin" d="M49 71 L46 73 M49 71 L49 74 M49 71 L52 73"/>' +
         '<path class="tail" d="M16 52 C8 56 4 48 7 42 C9 38 4 33 2 36"/>' +
         '<path d="M2 36 L0.5 39.2 L4.6 39.2 Z" class="solid"/>'
+    },
+    '8': {
+      name: 'panda', zh: '熊猫', ink: '#55607a', dur: '1s', motion: 'sway',
+      extras: HEAD +
+        '<circle class="solid ear" cx="47.5" cy="12.5" r="2.7"/>' +
+        '<circle class="solid ear" cx="57" cy="12.5" r="2.7"/>' +
+        '<ellipse class="solid eye" cx="50" cy="18" rx="1.9" ry="2.4"/>' +
+        '<ellipse class="solid eye" cx="54.5" cy="18" rx="1.9" ry="2.4"/>' +
+        '<circle class="solid" cx="52.3" cy="21.6" r="0.95"/>' +
+        '<path class="limb" d="M23 58 C21 64 20 68 19 71"/>' +
+        '<ellipse class="paw" cx="18.2" cy="72" rx="3.6" ry="2.2"/>' +
+        '<path class="limb" d="M42 58 C44 64 45 68 46 71"/>' +
+        '<ellipse class="paw" cx="46.8" cy="72" rx="3.6" ry="2.2"/>' +
+        '<path class="limb" d="M39 58 C41 64 42 68 43 71"/>' +
+        '<ellipse class="paw" cx="43.8" cy="72" rx="3.6" ry="2.2"/>' +
+        '<path class="limb" d="M26 58 C24.5 64 23.5 68 22.5 71"/>' +
+        '<ellipse class="paw" cx="21.8" cy="72" rx="3.6" ry="2.2"/>' +
+        '<circle class="tail" cx="10.5" cy="50" r="2.6"/>'
+    },
+    '9': {
+      name: 'rabbit', zh: '兔子', ink: '#d75883', dur: '.75s', motion: 'hop',
+      extras: HEAD +
+        '<path class="ear" d="M48 13 C45 5 46 -1 49 -0.5 C52 0 51.5 7 51.5 13"/>' +
+        '<path class="ear" d="M53 13 C54.5 5 56 -1 58.5 0 C60.5 2 57 8 56 13"/>' +
+        '<path d="M48.8 10 C47.3 5 48 1.5 49 1.4" class="thin"/>' +
+        '<circle class="solid eye" cx="54.8" cy="17.2" r="0.95"/>' +
+        '<circle class="solid" cx="52.3" cy="21.3" r="0.95"/>' +
+        '<path class="whisker thin" d="M58 19 L63 17.5"/>' +
+        '<path class="whisker thin" d="M58 21 L63.5 21.5"/>' +
+        LEGS4 +
+        '<circle class="tail" cx="10.5" cy="50" r="3"/>'
     }
-  ];
-
-  /* 每个数字位置固定一种动物：熊猫 / 蚂蚁 / 蜜蜂 / 羚羊 / 狗 / 龙 */
-  var DIGIT_ANIMALS = [0, 1, 2, 3, 4, 5];
+  };
 
   function svgFor(animal, ch) {
-    return '<svg viewBox="0 0 64 78" class="animal" aria-hidden="true">' +
+    return '<svg viewBox="0 0 64 78" class="animal ' + animal.name + '" aria-hidden="true">' +
       '<g class="body"><path d="' + DIGIT_PATHS[ch] + '"/></g>' +
       '<g class="creature">' + animal.extras + '</g>' +
       '</svg>';
@@ -482,15 +603,11 @@
   var mascotEl = document.querySelector('.mascot');
 
   function makeDigit(index) {
-    var a = ANIMALS[DIGIT_ANIMALS[index] % ANIMALS.length];
     var el = document.createElement('span');
-    el.className = 'digit ' + a.name;
-    el.style.setProperty('--ink', a.ink);
+    el.className = 'digit';
     el.style.setProperty('--i', index);
-    el.title = a.zh;
     el.dataset.ch = '';
-    el.dataset.animal = String(DIGIT_ANIMALS[index] % ANIMALS.length);
-    return { el: el, animal: a };
+    return { el: el };
   }
 
   (function buildDigits() {
@@ -512,8 +629,13 @@
   function setDigit(i, ch) {
     var d = digitEls[i];
     if (d.el.dataset.ch === ch) return;
+    var a = ANIMALS[ch];
     d.el.dataset.ch = ch;
-    d.el.innerHTML = svgFor(d.animal, ch);
+    d.el.style.setProperty('--ink', a.ink);
+    d.el.style.setProperty('--dur', a.dur);
+    d.el.className = 'digit ' + a.name + ' m-' + a.motion;
+    d.el.title = a.zh;
+    d.el.innerHTML = svgFor(a, ch);
     d.el.classList.remove('jump');
     // 强制重排以便重复触发动画
     void d.el.offsetWidth;
