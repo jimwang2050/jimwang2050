@@ -10,6 +10,22 @@
 
 ---
 
+## 🎭 CXL_Trace_Studio · 芯城夜市
+
+**CXL 3.2 协议剧场，开演啦！把规范演成一部动漫，边看番边学协议。**
+
+🎬 双 GPU、双主机内存池，一座晚上才营业的芯城夜市：踩门铃、拉摇杆、抢地图、双城共享仓、断桥救援……14 个名场面把 CXL.io / CXL.cache / CXL.mem 演成连续剧。
+
+- 🎮 **游戏模式**：跟着剧情答题闯关，答对了才能解锁下一幕
+- 📺 **动漫模式**：跳跳和阿卷领衔主演，角色对白 + 字幕，像追番一样看懂每一步协议动作
+- 🗺️ **自由探索**：14 个场景随便点，时间轴、事务表、Inspector 同步联动
+
+▶️ **[快来一起玩 → 打开 CXL_Trace_Studio](https://jimwang2050.github.io/CXL_Trace/CXL_Trace_Studio.html)**
+
+<sub>源码见 [CXL_Trace](https://github.com/jimwang2050/CXL_Trace)</sub>
+
+---
+
 ## ⭐ Featured projects
 
 📘 [**PCIe6.2_Spec**](https://github.com/jimwang2050/PCIe6.2_Spec) - PCI Express 6.2 Base Spec 中英对照翻译，12 章完整，保留原始图表，支持离线 HTML 阅读
@@ -19,8 +35,6 @@
 🧪 [**pcie-sim**](https://github.com/jimwang2050/pcie-sim) ([在线演示](https://jimwang2050.github.io/pcie-sim/)) - 纯前端 PCIe 教学模拟器：LTSSM / PHY / PM / TLP / 排序与性能实验室，可单步、可回退、可观察
 
 🔍 [**CXL_Trace**](https://github.com/jimwang2050/CXL_Trace) ([在线演示](https://jimwang2050.github.io/CXL_Trace/)) - CXL 3.2 trace atlas & 交互式仿真器：13 章图谱 + 15 条事务流，带规则检查与错误注入
-
-🧭 [**CXL_Trace_Studio**](https://github.com/jimwang2050/CXL_Trace) ([在线体验](https://jimwang2050.github.io/CXL_Trace/CXL_Trace_Studio.html)) - CXL 3.2 交互式 Trace Studio：场景树、时间轴、事件表、Inspector 与规则检查，面向协议学习、RTL 调试和性能分析
 
 🏗️ [**CHI-NoC-learning-Notes**](https://github.com/jimwang2050/CHI-NoC-learning-Notes) - AMBA CHI / AXI 与 NoC 学习笔记，包含规范中文译稿、逐章评注版和 SoC 互联分析
 
