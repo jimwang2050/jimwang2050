@@ -95,8 +95,66 @@
   .item .v.loading { color: var(--muted); font-weight: 500; }
 
   .dwell {
+    position: relative;
     margin: 4px 0 14px;
     text-align: center;
+  }
+  /* bird flyover on time rollover */
+  .flyby {
+    position: absolute;
+    left: -26px;
+    right: -26px;
+    top: -16px;
+    height: 70px;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .flyer {
+    position: absolute;
+    top: 0;
+    left: -92px;
+    width: 72px;
+    height: 58px;
+    pointer-events: none;
+    animation: flyAcross 3.1s linear forwards;
+  }
+  .flyer svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    animation: flyBob 1.05s ease-in-out infinite alternate;
+  }
+  .flyer path,
+  .flyer circle,
+  .flyer ellipse,
+  .flyer rect,
+  .flyer polygon {
+    stroke: currentColor;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  .flyer .solid { fill: currentColor; stroke: none; }
+  .flyer .fly-wing {
+    transform-box: fill-box;
+    transform-origin: 70% 70%;
+    animation: wingFlapFly .26s ease-in-out infinite alternate;
+  }
+  .flyer.fast .fly-wing { animation-duration: .16s; }
+  .flyer.fast { animation-duration: 2.5s; }
+  @keyframes flyAcross {
+    from { left: -92px; }
+    to { left: calc(100% + 46px); }
+  }
+  @keyframes flyBob {
+    from { transform: translateY(-5px) rotate(-3deg); }
+    to { transform: translateY(5px) rotate(2deg); }
+  }
+  @keyframes wingFlapFly {
+    from { transform: rotate(-16deg) scaleY(.72); }
+    to { transform: rotate(8deg) scaleY(1.04); }
   }
   .dwell-label {
     display: flex;
@@ -307,6 +365,7 @@
     .digit.jump .limb, .digit.jump .whisker, .digit.jump .shell,
     .mascot.jump .tail { animation: none; }
     .animal .eye { animation: none; }
+    .flyer, .flyer svg, .flyer .fly-wing { animation: none; }
   }
 
   .footer {
@@ -359,6 +418,7 @@
   </div>
 
   <div class="dwell">
+    <div class="flyby" id="flyby" aria-hidden="true"></div>
     <div class="dwell-label">
       <span class="mascot" aria-hidden="true">
         <svg viewBox="0 0 40 34">
@@ -587,6 +647,128 @@
       '</svg>';
   }
 
+  /* ---------- 飞鸟传送：时分秒跨越时叼着礼物/树叶飞过（10 种，每分钟切换） ---------- */
+  var BIRD_SHAPES = {
+    pigeon:
+      '<path d="M14 27 C17 19 27 15 38 17"/>' +
+      '<circle cx="44.5" cy="16" r="5.4"/>' +
+      '<path d="M49 14.8 L56 17 L49 19.6" class="thin"/>' +
+      '<circle class="solid" cx="46.2" cy="14.8" r="0.9"/>' +
+      '<path class="fly-wing" d="M24 22 C30 10 42 6 48 8 C42 12 38 17 34 24"/>' +
+      '<path d="M14 27 L5 22 M14 29.5 L4 32"/>' +
+      '<path d="M35 32 v4 M40 32 v4"/>',
+    small:
+      '<path d="M16 28 C18 20 28 16 38 18"/>' +
+      '<circle cx="44" cy="17" r="5.6"/>' +
+      '<path d="M49 15.8 L55 17.8 L49 20" class="thin"/>' +
+      '<circle class="solid" cx="45.8" cy="15.8" r="0.9"/>' +
+      '<path class="fly-wing" d="M25 23 C29 14 37 11 42 13 C38 16 34 20 31 25"/>' +
+      '<path d="M16 28 L8 25 M16 30.5 L8 32.5"/>' +
+      '<path d="M35 33 v4 M40 33 v4"/>',
+    swallow:
+      '<path d="M14 26 C20 19 30 15 40 16"/>' +
+      '<circle cx="45" cy="15" r="5.2"/>' +
+      '<path d="M50 14 L55.5 16 L50 18.2" class="thin"/>' +
+      '<circle class="solid" cx="46.6" cy="14" r="0.9"/>' +
+      '<path class="fly-wing" d="M28 20 C20 8 10 4 3 5 C12 10 20 16 26 24"/>' +
+      '<path d="M14 26 L4 20 M14 28.5 L5 34"/>' +
+      '<path d="M35 31 v4 M40 31 v4"/>'
+  };
+
+  var FLY_ITEMS = {
+    gift: { name: '礼物盒', svg:
+      '<rect x="34" y="38" width="16" height="13" rx="1.6"/>' +
+      '<path d="M42 38 V51 M34 44 H50"/>' +
+      '<path d="M42 38 C38 33.5 33.5 35 35.5 38 C36.8 40 40 39.2 42 38"/>' +
+      '<path d="M42 38 C46 33.5 50.5 35 48.5 38 C47.2 40 44 39.2 42 38"/>'
+    },
+    leaf: { name: '树叶', svg:
+      '<path d="M34 48 C34 40 40 36 50 37 C49 45 43 50 34 48 Z"/>' +
+      '<path d="M36.5 46.5 C40 43 44 40 49 38" class="thin"/>'
+    },
+    willow: { name: '柳叶', svg:
+      '<path d="M34 51 C40 47 44 43 49 38" class="thin"/>' +
+      '<path d="M40 46.5 C36.5 44.5 35.5 41.5 37.2 40.5 C40 41.5 41 44 40 46.5 Z" class="thin"/>' +
+      '<path d="M44 42.5 C42 39.5 42.2 36.5 44.2 36.3 C46 37.3 46.8 40 44 42.5 Z" class="thin"/>' +
+      '<path d="M47 40 C46 37 46.8 34 48.8 34 C50 36 49.8 38.5 47 40 Z" class="thin"/>'
+    },
+    letter: { name: '信封', svg:
+      '<rect x="33.5" y="38" width="17" height="12.5" rx="1.4"/>' +
+      '<path d="M34.5 39.2 L42 45 L49.5 39.2" class="thin"/>'
+    },
+    flower: { name: '小花', svg:
+      '<circle cx="42" cy="44" r="2.3"/>' +
+      '<circle cx="42" cy="39.2" r="2.3" class="thin"/>' +
+      '<circle cx="46.5" cy="42.2" r="2.3" class="thin"/>' +
+      '<circle cx="44.8" cy="47.2" r="2.3" class="thin"/>' +
+      '<circle cx="39.2" cy="47.2" r="2.3" class="thin"/>' +
+      '<circle cx="37.5" cy="42.2" r="2.3" class="thin"/>'
+    },
+    star: { name: '星星', svg:
+      '<path d="M42 36.5 L44 41.5 L49.5 42 L45.3 45.5 L46.6 51 L42 48 L37.4 51 L38.7 45.5 L34.5 42 L40 41.5 Z"/>'
+    },
+    petal: { name: '花瓣', svg:
+      '<path d="M42.5 36 C48.5 38 50.5 45 44.5 51 C38 50 35 44 39.2 38 C40.2 37 41.2 36 42.5 36 Z"/>' +
+      '<path d="M41.5 39 C41 43 42 46 43.5 48.5" class="thin"/>'
+    },
+    fish: { name: '小鱼', svg:
+      '<path d="M35 44 C39 39.2 46.5 39.2 50.5 44 C46.5 48.8 39 48.8 35 44 Z"/>' +
+      '<path d="M35 44 L29.5 40 L29.5 48 Z"/>' +
+      '<circle class="solid" cx="46" cy="42.8" r="0.85"/>'
+    },
+    scroll: { name: '卷轴', svg:
+      '<path d="M36 39.5 H48 A2.5 2.5 0 0 1 48 44.5 H36 A2.5 2.5 0 0 1 36 39.5 Z"/>' +
+      '<path d="M36 44.5 H48 A2.5 2.5 0 0 1 48 49.5 H36 A2.5 2.5 0 0 1 36 44.5 Z"/>' +
+      '<path d="M42 41.5 V48" class="thin"/>'
+    },
+    lantern: { name: '小灯笼', svg:
+      '<path d="M38 37.5 H46 M40 39.5 H44" class="thin"/>' +
+      '<ellipse cx="42" cy="45.5" rx="6" ry="6.6"/>' +
+      '<path d="M42 39 V52" class="thin"/>' +
+      '<path d="M42 52 V55.5" class="thin"/>'
+    }
+  };
+
+  var FLY_VARIANTS = [
+    { bird: '白鸽', shape: 'pigeon', color: '#6b7fa8', item: 'gift' },
+    { bird: '燕子', shape: 'swallow', color: '#2f6fb3', item: 'leaf' },
+    { bird: '麻雀', shape: 'small', color: '#9a6a3f', item: 'willow' },
+    { bird: '喜鹊', shape: 'pigeon', color: '#3b4252', item: 'letter' },
+    { bird: '蜂鸟', shape: 'small', color: '#3a9d6f', item: 'flower', fast: true },
+    { bird: '白鸽', shape: 'pigeon', color: '#8a94a8', item: 'star' },
+    { bird: '燕子', shape: 'swallow', color: '#3f8fd0', item: 'petal' },
+    { bird: '海鸥', shape: 'pigeon', color: '#5c8ec9', item: 'fish' },
+    { bird: '喜鹊', shape: 'pigeon', color: '#3b4252', item: 'scroll' },
+    { bird: '麻雀', shape: 'small', color: '#a36b38', item: 'lantern' }
+  ];
+
+  var flybyEl = document.getElementById('flyby');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function spawnFlyby(idx) {
+    if (reduceMotion || !flybyEl) return;
+    var v = FLY_VARIANTS[idx % FLY_VARIANTS.length];
+    var item = FLY_ITEMS[v.item];
+    var wrap = document.createElement('div');
+    wrap.className = 'flyer' + (v.fast ? ' fast' : '');
+    wrap.style.color = v.color;
+    wrap.style.top = (Math.round(Math.random() * 14) - 6) + 'px';
+    wrap.innerHTML = '<svg viewBox="0 0 72 58" aria-hidden="true">' +
+      BIRD_SHAPES[v.shape] + item.svg + '</svg>';
+    while (flybyEl.children.length >= 3) flybyEl.removeChild(flybyEl.firstChild);
+    flybyEl.appendChild(wrap);
+    var removed = false;
+    function cleanup() {
+      if (removed) return;
+      removed = true;
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    }
+    wrap.addEventListener('animationend', function (e) {
+      if (e.target === wrap) cleanup();
+    });
+    setTimeout(cleanup, 5200);
+  }
+
   /* ---------- 日期 ---------- */
   var WEEK = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
   function renderDate() {
@@ -648,10 +830,22 @@
   function tickDwell() {
     var total = Math.floor((performance.now() - startedAt) / 1000);
     if (total !== lastSecond) {
+      var prev = lastSecond;
       lastSecond = total;
       mascotEl.classList.remove('jump');
       void mascotEl.offsetWidth;
       mascotEl.classList.add('jump');
+
+      /* 秒个位 9→0 进位（每 10s，同时覆盖分/时跨越）触发飞鸟传送 */
+      if (prev >= 0 && Math.floor(total / 10) !== Math.floor(prev / 10)) {
+        var variant = Math.floor(total / 60) % 10;
+        spawnFlyby(variant);
+        /* 整点再加两只，形成小队伍 */
+        if (Math.floor(total / 3600) !== Math.floor(prev / 3600)) {
+          setTimeout(function () { spawnFlyby(variant + 1); }, 420);
+          setTimeout(function () { spawnFlyby(variant + 2); }, 840);
+        }
+      }
     }
     var hh = Math.floor(total / 3600) % 100;
     var mm = Math.floor(total / 60) % 60;
@@ -661,6 +855,8 @@
   }
   tickDwell();
   setInterval(tickDwell, 200);
+  /* 首次进入先送一只 */
+  setTimeout(function () { spawnFlyby(0); }, 600);
 
   /* ---------- IP 城市 ---------- */
   function withTimeout(promise, ms) {
@@ -738,6 +934,7 @@
     lastSecond = -1;
     for (var i = 0; i < 6; i++) digitEls[i].el.dataset.ch = '';
     tickDwell();
+    spawnFlyby(0);
     loadLocation();
   });
 })();
