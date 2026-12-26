@@ -28,15 +28,15 @@
 
 ## ⭐ Featured projects
 
-📘 [**PCIe6.2_Spec**](https://github.com/jimwang2050/PCIe6.2_Spec) - PCI Express 6.2 Base Spec 中英对照翻译，12 章完整，保留原始图表，支持离线 HTML 阅读
+📘 [**PCIe6.2_Spec**](https://github.com/jimwang2050/PCIe6.2_Spec) — **规范译稿** · PCIe 6.2 Base Spec 中英对照，12 章完整，保留原始图表
 
-🔗 [**CXL_3.2_Spec**](https://github.com/jimwang2050/CXL_3.2_Spec) - CXL 3.2 规范中英对照翻译，14 章完整，逐章 Markdown + 原图
+🔗 [**CXL_3.2_Spec**](https://github.com/jimwang2050/CXL_3.2_Spec) — **规范译稿** · CXL 3.2 规范中英对照，14 章完整，逐章 Markdown + 原图
 
-🧪 [**pcie-sim**](https://github.com/jimwang2050/pcie-sim) ([在线演示](https://jimwang2050.github.io/pcie-sim/)) - 纯前端 PCIe 教学模拟器：LTSSM / PHY / PM / TLP / 排序与性能实验室，可单步、可回退、可观察
+🧪 [**pcie-sim**](https://github.com/jimwang2050/pcie-sim) ([在线演示](https://jimwang2050.github.io/pcie-sim/)) — **交互式模拟器** · 纯前端 PCIe 教学模拟：LTSSM / PHY / PM / TLP / 排序 + 性能实验室，可单步、回退、观察
 
-🔍 [**CXL_Trace**](https://github.com/jimwang2050/CXL_Trace) ([在线演示](https://jimwang2050.github.io/CXL_Trace/)) - CXL 3.2 trace atlas & 交互式仿真器：13 章图谱 + 15 条事务流，带规则检查与错误注入
+🔍 [**CXL_Trace**](https://github.com/jimwang2050/CXL_Trace) ([在线演示](https://jimwang2050.github.io/CXL_Trace/)) — **图谱 + 仿真器** · CXL 3.2 trace atlas：13 章图谱 + 15 条事务流，带规则检查与错误注入
 
-🏗️ [**CHI-NoC-learning-Notes**](https://github.com/jimwang2050/CHI-NoC-learning-Notes) - AMBA CHI / AXI 与 NoC 学习笔记，包含规范中文译稿、逐章评注版和 SoC 互联分析
+🏗️ [**CHI-NoC-learning-Notes**](https://github.com/jimwang2050/CHI-NoC-learning-Notes) — **学习笔记** · AMBA CHI / AXI 与 NoC：规范译稿 + 逐章评注 + SoC 互联分析
 
 ---
 
