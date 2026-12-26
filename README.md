@@ -1,8 +1,6 @@
-# Hi, I'm jim wang 👋
+<img src="assets/clock.svg" alt="chip clock" width="210" align="right">
 
-<p align="center">
-  <img src="assets/clock.svg" alt="chip clock" width="380">
-</p>
+# Hi, I'm jim wang 👋
 
 **ARM / RISC-V 服务器 CPU 高速接口子系统 · 初创团队**。这几年和接下来几年，都会持续在 **PCIe / CXL、UCIe、AMBA CHI** 等领域交付芯片，并承担中后端流程支撑。
 
