@@ -4,8 +4,6 @@
 
 工作之外，把规范与协议流程整理成看得懂、跑得起来的东西：中英对照译稿、交互式仿真器、trace 图谱与评注。
 
-🐾 **[实时访客卡片 → 停留时间 · IP 城市 · 日期](https://jimwang2050.github.io/jimwang2050/)**
-
 📌 所有规范译稿均为个人学习用途，技术细节请以 PCI-SIG / CXL Consortium / Arm 发布的英文原版为准。
 
 📮 如有反馈建议，或想就相关内容交流讨论，欢迎发邮件至 [jim_wang2025@163.com](mailto:jim_wang2025@163.com)。
