@@ -42,15 +42,15 @@
 
 ## 📡 PCIe
 
-📘 [**PCIe6.2_Spec**](https://github.com/jimwang2050/PCIe6.2_Spec) - PCIe 6.2 Base Spec 中英对照翻译（12 章完整，HTML 预览）
+📘 [**PCIe6.2_Spec**](https://github.com/jimwang2050/PCIe6.2_Spec) — **规范译稿** · PCIe 6.2 Base Spec 中英对照，12 章完整：事务层 / 数据链路层 / 物理层逻辑 / 电源管理 / 系统架构 / 软件初始化与配置 / 电气子块 / SR-IOV / ATS / TDISP / 带外管理
 
-📗 [**PCIe6_Spec_Chinese**](https://github.com/jimwang2050/PCIe6_Spec_Chinese) - PCIe 6.2 Base Spec 中英文逐章对照翻译
+📗 [**PCIe6_Spec_Chinese**](https://github.com/jimwang2050/PCIe6_Spec_Chinese) — **规范译稿** · PCIe 6.2 中英文逐章对照：TLP / DLLP / LTSSM / 电源管理 / 系统架构 / 配置寄存器 / SR-IOV / ATS / TDISP
 
-🔌 [**PCIe_CEM_Spec**](https://github.com/jimwang2050/PCIe_CEM_Spec) - PCIe CEM R6.0.1 中文版：PDF / Markdown / 单页 HTML，约 540 张原图
+🔌 [**PCIe_CEM_Spec**](https://github.com/jimwang2050/PCIe_CEM_Spec) — **规范译稿** · PCIe CEM R6.0.1 中文版：辅助信号（REFCLK / PERST# / CLKREQ#）、热插拔、电源与上电时序、电气要求、各速率眼图
 
-🧪 [**pcie-sim**](https://github.com/jimwang2050/pcie-sim) - PCIe 关键流程交互式模拟器与系统性能模型
+🧪 [**pcie-sim**](https://github.com/jimwang2050/pcie-sim) — **交互式模拟器** · PCIe 关键流程与系统性能模型：LTSSM / PHY / PM / TLP 排序
 
-❓ [**PCIe6.0_QA**](https://github.com/jimwang2050/PCIe6.0_QA) - PCIe 6.0 问题与解答
+❓ [**PCIe6.0_QA**](https://github.com/jimwang2050/PCIe6.0_QA) — **问答笔记** · PCIe 6.0 问题与解答
 
 ---
 
