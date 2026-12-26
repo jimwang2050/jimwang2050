@@ -104,18 +104,20 @@
     position: absolute;
     left: -26px;
     right: -26px;
-    top: -16px;
-    height: 70px;
+    top: -26px;
+    height: 130px;
     pointer-events: none;
     z-index: 3;
   }
   .flyer {
     position: absolute;
-    top: 0;
+    top: 26px;
     left: -92px;
     width: 72px;
     height: 58px;
     pointer-events: none;
+    opacity: 0;
+    transform-origin: 50% 60%;
     animation: flyAcross 3.1s linear forwards;
   }
   .flyer svg {
@@ -145,8 +147,8 @@
   .flyer.fast .fly-wing { animation-duration: .16s; }
   .flyer.fast { animation-duration: 2.5s; }
   @keyframes flyAcross {
-    from { left: -92px; }
-    to { left: calc(100% + 46px); }
+    from { left: -92px; opacity: 1; }
+    to { left: calc(100% + 46px); opacity: 1; }
   }
   @keyframes flyBob {
     from { transform: translateY(-5px) rotate(-3deg); }
@@ -745,28 +747,62 @@
   var flybyEl = document.getElementById('flyby');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function spawnFlyby(idx) {
+  function spawnFlyby(idx, opts) {
     if (reduceMotion || !flybyEl) return;
+    opts = opts || {};
+    var count = opts.count || 2;
     var v = FLY_VARIANTS[idx % FLY_VARIANTS.length];
     var item = FLY_ITEMS[v.item];
-    var wrap = document.createElement('div');
-    wrap.className = 'flyer' + (v.fast ? ' fast' : '');
-    wrap.style.color = v.color;
-    wrap.style.top = (Math.round(Math.random() * 14) - 6) + 'px';
-    wrap.innerHTML = '<svg viewBox="0 0 72 58" aria-hidden="true">' +
-      BIRD_SHAPES[v.shape] + item.svg + '</svg>';
-    while (flybyEl.children.length >= 3) flybyEl.removeChild(flybyEl.firstChild);
-    flybyEl.appendChild(wrap);
-    var removed = false;
-    function cleanup() {
-      if (removed) return;
-      removed = true;
-      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    var isV = v.shape === 'swallow'; /* 燕子排成人字形 */
+    var baseTop = 26 + (Math.round(Math.random() * 8) - 4);
+    var speed = v.fast ? 2.5 : 3.1;
+
+    for (var i = 0; i < count; i++) {
+      var leader = i === 0;
+      var topOffset = 0;
+      var delay = 0;
+      var scale = 1;
+      if (!leader) {
+        if (isV) {
+          /* 人字形：领头在前，两翼交替向下/向上逐排拉开距离 */
+          var rank = Math.ceil(i / 2);
+          var side = (i % 2 === 1) ? 1 : -1;
+          topOffset = side * rank * 16;
+          delay = i * 0.24;
+          scale = 1 - rank * 0.05;
+        } else {
+          /* 疏散队形：前后错落跟随领头鸟 */
+          topOffset = (i % 2 === 1 ? 13 : -11) + (i - 1) * 4;
+          delay = i * 0.26;
+          scale = i > 2 ? 0.84 : 0.92;
+        }
+      }
+
+      var wrap = document.createElement('div');
+      wrap.className = 'flyer' + (v.fast ? ' fast' : '');
+      wrap.style.color = v.color;
+      wrap.style.top = (baseTop + topOffset) + 'px';
+      wrap.style.animationDelay = delay + 's';
+      wrap.style.transform = 'scale(' + scale.toFixed(2) + ')';
+      wrap.innerHTML = '<svg viewBox="0 0 72 58" aria-hidden="true">' +
+        BIRD_SHAPES[v.shape] + (leader ? item.svg : '') + '</svg>';
+
+      while (flybyEl.children.length >= 7) flybyEl.removeChild(flybyEl.firstChild);
+      flybyEl.appendChild(wrap);
+
+      (function (el, totalTime) {
+        var removed = false;
+        function cleanup() {
+          if (removed) return;
+          removed = true;
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }
+        el.addEventListener('animationend', function (e) {
+          if (e.target === el) cleanup();
+        });
+        setTimeout(cleanup, totalTime);
+      })(wrap, (delay + speed) * 1000 + 1600);
     }
-    wrap.addEventListener('animationend', function (e) {
-      if (e.target === wrap) cleanup();
-    });
-    setTimeout(cleanup, 5200);
   }
 
   /* ---------- 日期 ---------- */
@@ -839,12 +875,10 @@
       /* 秒个位 9→0 进位（每 10s，同时覆盖分/时跨越）触发飞鸟传送 */
       if (prev >= 0 && Math.floor(total / 10) !== Math.floor(prev / 10)) {
         var variant = Math.floor(total / 60) % 10;
-        spawnFlyby(variant);
-        /* 整点再加两只，形成小队伍 */
-        if (Math.floor(total / 3600) !== Math.floor(prev / 3600)) {
-          setTimeout(function () { spawnFlyby(variant + 1); }, 420);
-          setTimeout(function () { spawnFlyby(variant + 2); }, 840);
-        }
+        var hourCross = Math.floor(total / 3600) !== Math.floor(prev / 3600);
+        var minuteCross = total % 60 === 0;
+        var count = hourCross ? 5 : (minuteCross ? 3 : 2);
+        spawnFlyby(variant, { count: count });
       }
     }
     var hh = Math.floor(total / 3600) % 100;
@@ -855,8 +889,8 @@
   }
   tickDwell();
   setInterval(tickDwell, 200);
-  /* 首次进入先送一只 */
-  setTimeout(function () { spawnFlyby(0); }, 600);
+  /* 首次进入先送一对 */
+  setTimeout(function () { spawnFlyby(0, { count: 2 }); }, 600);
 
   /* ---------- IP 城市 ---------- */
   function withTimeout(promise, ms) {
@@ -934,7 +968,7 @@
     lastSecond = -1;
     for (var i = 0; i < 6; i++) digitEls[i].el.dataset.ch = '';
     tickDwell();
-    spawnFlyby(0);
+    spawnFlyby(0, { count: 2 });
     loadLocation();
   });
 })();
