@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="110" viewBox="0 0 380 110">
+  <defs>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d4554"/>
+      <stop offset="0.5" stop-color="#232936"/>
+      <stop offset="1" stop-color="#12151d"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050a0f"/>
+      <stop offset="1" stop-color="#0c141d"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="screw" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#8b93a5"/>
+      <stop offset="1" stop-color="#2b303c"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="clipTens"><rect x="256" y="26" width="46" height="60"/></clipPath>
+    <clipPath id="clipOnes"><rect x="294" y="26" width="46" height="60"/></clipPath>
+    <style>
+      .led { fill:none; stroke:#ff6a4d; stroke-width:4.2; stroke-linecap:round; stroke-linejoin:round; filter:url(#glow); }
+      .colon { fill:#ff6a4d; filter:url(#glow); animation:blink 1s steps(2,start) infinite; }
+      .roll-tens { animation:rollTens 60s steps(6,end) infinite; }
+      .roll-ones { animation:rollOnes 10s steps(10,end) infinite; }
+      @keyframes blink { 0%,49% { opacity:1; } 50%,100% { opacity:0.18; } }
+      @keyframes rollTens { from { transform: translateY(0px); } to { transform: translateY(-384px); } }
+      @keyframes rollOnes { from { transform: translateY(0px); } to { transform: translateY(-640px); } }
+    </style>
+  </defs>
+
+  <!-- bezel -->
+  <rect x="2" y="2" width="376" height="106" rx="14" fill="url(#bezel)" stroke="#5a6376" stroke-width="1"/>
+  <rect x="7" y="7" width="366" height="96" rx="11" fill="none" stroke="#0b0e14" stroke-width="1" opacity="0.8"/>
+
+  <!-- screen -->
+  <rect x="16" y="12" width="348" height="86" rx="9" fill="url(#screen)" stroke="#2a3445" stroke-width="1"/>
+  <rect x="19" y="15" width="342" height="80" rx="7" fill="none" stroke="#000000" stroke-width="1.4" opacity="0.6"/>
+
+  <!-- digits -->
+  <g class="led">
+    <g transform="translate(58 29)"><path d="M8 3H22"/><path d="M27 8V22"/><path d="M8 27H22"/><path d="M3 32V48"/><path d="M8 51H22"/></g><g transform="translate(96 29)"><path d="M8 3H22"/><path d="M27 8V22"/><path d="M8 27H22"/><path d="M27 32V48"/><path d="M8 51H22"/></g><g transform="translate(158 29)"><path d="M27 8V22"/><path d="M27 32V48"/></g><g transform="translate(196 29)"><path d="M3 8V22"/><path d="M8 27H22"/><path d="M27 8V22"/><path d="M27 32V48"/></g>
+    <circle cx="144" cy="45" r="3.2" class="colon"/><circle cx="144" cy="68" r="3.2" class="colon"/>
+    <g clip-path="url(#clipTens)"><g class="roll-tens"><g transform="translate(266 29)"><path d="M8 3H22"/><path d="M27 8V22"/><path d="M27 32V48"/><path d="M8 51H22"/><path d="M3 32V48"/><path d="M3 8V22"/></g><g transform="translate(266 93)"><path d="M27 8V22"/><path d="M27 32V48"/></g><g transform="translate(266 157)"><path d="M8 3H22"/><path d="M27 8V22"/><path d="M8 27H22"/><path d="M3 32V48"/><path d="M8 51H22"/></g><g transform="translate(266 221)"><path d="M8 3H22"/><path d="M27 8V22"/><path d="M8 27H22"/><path d="M27 32V48"/><path d="M8 51H22"/></g><g transform="translate(266 285)"><path d="M3 8V22"/><path d="M8 27H22"/><path d="M27 8V22"/><path d="M27 32V48"/></g><g transform="translate(266 349)"><path d="M8 3H22"/><path d="M3 8V22"/><path d="M8 27H22"/><path d="M27 32V48"/><path d="M8 51H22"/></g><g transform="translate(266 413)"><path d="M8 3H22"/><path d="M27 8V22"/><path d="M27 32V48"/><path d="M8 51H22"/><path d="M3 32V48"/><path d="M3 8V22"/></g></g></g><g clip-path="url(#clipOnes)"><g class="roll-ones"><g transform="translate(304 29)"><path d="M8 3H22"/><path d="M27 8V22"/><path d="M27 32V48"/><path d="M8 51H22"/><path d="M3 32V48"/><path d="M3 8V22"/></g><g transform="translate(304 93)"><path d="M27 8V22"/><path d="M27 32V48"/></g><g transform="translate(304 157)"><path d="M8 3H22"/><path d="M27 8V22"/><path d="M8 27H22"/><path d="M3 32V48"/><path d="M8 51H22"/></g><g transform="translate(304 221)"><path d="M8 3H22"/><path d="M27 8V22"/><path d="M8 27H22"/><path d="M27 32V48"/><path d="M8 51H22"/></g><g transform="translate(304 285)"><path d="M3 8V22"/><path d="M8 27H22"/><path d="M27 8V22"/><path d="M27 32V48"/></g><g transform="translate(304 349)"><path d="M8 3H22"/><path d="M3 8V22"/><path d="M8 27H22"/><path d="M27 32V48"/><path d="M8 51H22"/></g><g transform="translate(304 413)"><path d="M8 3H22"/><path d="M3 8V22"/><path d="M8 27H22"/><path d="M3 32V48"/><path d="M27 32V48"/><path d="M8 51H22"/></g><g transform="translate(304 477)"><path d="M8 3H22"/><path d="M27 8V22"/><path d="M27 32V48"/></g><g transform="translate(304 541)"><path d="M8 3H22"/><path d="M27 8V22"/><path d="M27 32V48"/><path d="M8 51H22"/><path d="M3 32V48"/><path d="M3 8V22"/><path d="M8 27H22"/></g><g transform="translate(304 605)"><path d="M8 3H22"/><path d="M27 8V22"/><path d="M27 32V48"/><path d="M8 51H22"/><path d="M3 8V22"/><path d="M8 27H22"/></g><g transform="translate(304 669)"><path d="M8 3H22"/><path d="M27 8V22"/><path d="M27 32V48"/><path d="M8 51H22"/><path d="M3 32V48"/><path d="M3 8V22"/></g></g></g>
+  </g>
+
+  <!-- tiny silkscreen label -->
+  <text x="190.0" y="91" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="7.5" letter-spacing="2.2" fill="#8fa3bd" opacity="0.45">PCIe · CXL · CHI</text>
+
+  <!-- glass sheen -->
+  <path d="M16 21 Q16 12 25 12 H195 Q160 44 90 98 H25 Q16 98 16 89 Z" fill="url(#glass)"/>
+
+  <!-- screws -->
+  <g>
+    <circle cx="19" cy="19" r="2.6" fill="url(#screw)" stroke="#0b0e14" stroke-width="0.5"/>
+    <path d="M17.6 19h2.8" stroke="#141922" stroke-width="0.9"/>
+    <circle cx="361" cy="19" r="2.6" fill="url(#screw)" stroke="#0b0e14" stroke-width="0.5"/>
+    <path d="M359.6 19h2.8" stroke="#141922" stroke-width="0.9"/>
+    <circle cx="19" cy="91" r="2.6" fill="url(#screw)" stroke="#0b0e14" stroke-width="0.5"/>
+    <path d="M17.6 91h2.8" stroke="#141922" stroke-width="0.9"/>
+    <circle cx="361" cy="91" r="2.6" fill="url(#screw)" stroke="#0b0e14" stroke-width="0.5"/>
+    <path d="M359.6 91h2.8" stroke="#141922" stroke-width="0.9"/>
+  </g>
+</svg>
