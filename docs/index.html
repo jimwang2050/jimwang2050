@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>访客终端 · 芯城夜市</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #6e7781;
+    --line: #8b949e;
+    --chip: rgba(139, 148, 158, .12);
+    --shadow: rgba(31, 35, 40, .16);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --fg: #e6edf3;
+      --muted: #8b949e;
+      --line: #8b949e;
+      --chip: rgba(139, 148, 158, .16);
+      --shadow: rgba(0, 0, 0, .5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    width: min(680px, 100%);
+    border: 2px dashed var(--line);
+    border-radius: 18px;
+    padding: 24px 26px 18px;
+  }
+  h1 {
+    margin: 0 0 18px;
+    font-size: 19px;
+    letter-spacing: .5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  h1 .tag {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+    margin-bottom: 20px;
+  }
+  .item small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    margin-bottom: 5px;
+  }
+  .item .v {
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+  .item .v.loading { color: var(--muted); font-weight: 500; }
+  .dwell {
+    margin: 4px 0 16px;
+    text-align: center;
+  }
+  .dwell small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    margin-bottom: 16px;
+  }
+  .digits {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px;
+    min-height: 96px;
+  }
+  .sep {
+    width: 14px;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--muted);
+    opacity: .65;
+    user-select: none;
+  }
+  .digit {
+    position: relative;
+    width: 64px;
+    height: 78px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, .18);
+    background: linear-gradient(180deg, var(--c1), var(--c2));
+    box-shadow:
+      inset 0 3px 0 rgba(255, 255, 255, .42),
+      inset 0 -5px 0 rgba(0, 0, 0, .16),
+      0 6px 0 var(--c2),
+      0 10px 16px var(--shadow);
+    transform-origin: 50% 92%;
+    user-select: none;
+  }
+  .digit::before,
+  .digit::after {
+    content: "";
+    position: absolute;
+    top: -13px;
+    width: 0;
+    height: 0;
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+    border-bottom: 17px solid var(--ear);
+    filter: drop-shadow(0 -2px 0 rgba(0, 0, 0, .1));
+  }
+  .digit::before { left: 7px; transform: rotate(-14deg); }
+  .digit::after { right: 7px; transform: rotate(14deg); }
+  .digit .shine {
+    position: absolute;
+    top: 7px;
+    left: 10px;
+    width: 18px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .38);
+    transform: rotate(-18deg);
+  }
+  .digit .val {
+    position: relative;
+    top: 1px;
+    line-height: 1;
+  }
+  .digit.jump { animation: jump .48s cubic-bezier(.3, 1.5, .5, 1); }
+  @keyframes jump {
+    0%   { transform: translateY(0) scale(1) rotate(0); }
+    38%  { transform: translateY(-13px) scale(1.07) rotate(-4deg); }
+    68%  { transform: translateY(2px) scale(.96) rotate(2deg); }
+    100% { transform: translateY(0) scale(1) rotate(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .digit.jump { animation: none; }
+  }
+  .footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .footer .grow { flex: 1 1 220px; }
+  button {
+    font: inherit;
+    font-size: 12px;
+    color: var(--fg);
+    background: var(--chip);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 12px;
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.08); }
+  @media (max-width: 640px) {
+    .card { padding: 18px 14px 14px; }
+    .meta { grid-template-columns: 1fr; gap: 10px; }
+    .digit { width: 44px; height: 56px; font-size: 30px; border-radius: 12px; }
+    .digit::before, .digit::after { top: -10px; border-left-width: 8px; border-right-width: 8px; border-bottom-width: 13px; }
+    .digit::before { left: 5px; }
+    .digit::after { right: 5px; }
+    .digits { gap: 5px; min-height: 74px; }
+    .sep { width: 10px; height: 56px; font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>🏮 芯城夜市 · 访客终端 <span class="tag">VISITOR TERMINAL</span></h1>
+
+  <div class="meta">
+    <div class="item">
+      <small>IP 位置 · CITY</small>
+      <div class="v loading" id="city">定位中…</div>
+    </div>
+    <div class="item">
+      <small>日期 · DATE</small>
+      <div class="v" id="date">—</div>
+    </div>
+  </div>
+
+  <div class="dwell">
+    <small>🐾 停留时间 · DWELL TIME</small>
+    <div class="digits" id="digits" aria-label="停留时间"></div>
+  </div>
+
+  <div class="footer">
+    <span class="grow">城市由公开 IP 接口解析，仅作展示、不保存；刷新页面后停留时间重新开始计时。</span>
+    <button type="button" id="refresh">↻ 重新开始</button>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var ANIMALS = [
+    { c1: '#ffb65c', c2: '#e07a1f', ear: '#e07a1f' }, // 橘猫
+    { c1: '#ff9dbb', c2: '#d75883', ear: '#d75883' }, // 兔兔
+    { c1: '#7bd88f', c2: '#359a52', ear: '#359a52' }, // 青蛙
+    { c1: '#ffd75e', c2: '#c99512', ear: '#c99512' }, // 小鸭
+    { c1: '#b98a63', c2: '#7a4b2a', ear: '#7a4b2a' }, // 小熊
+    { c1: '#a993ff', c2: '#6a4be0', ear: '#6a4be0' }  // 熊猫紫
+  ];
+
+  /* ---------- 日期 ---------- */
+  var WEEK = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+  function renderDate() {
+    var d = new Date();
+    var s = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    document.getElementById('date').textContent = s + ' ' + WEEK[d.getDay()];
+  }
+  renderDate();
+  setInterval(renderDate, 30000);
+
+  /* ---------- 停留时间（动物跳动数字） ---------- */
+  var digitEls = [];
+  var digitVals = [];
+  var digitsBox = document.getElementById('digits');
+
+  function makeDigit(index) {
+    var a = ANIMALS[index % ANIMALS.length];
+    var el = document.createElement('span');
+    el.className = 'digit';
+    el.style.setProperty('--c1', a.c1);
+    el.style.setProperty('--c2', a.c2);
+    el.style.setProperty('--ear', a.ear);
+    var shine = document.createElement('span');
+    shine.className = 'shine';
+    var val = document.createElement('span');
+    val.className = 'val';
+    val.textContent = '0';
+    el.appendChild(shine);
+    el.appendChild(val);
+    return { el: el, val: val };
+  }
+
+  (function buildDigits() {
+    var layout = [0, 1, ':', 2, 3, ':', 4, 5];
+    for (var i = 0; i < layout.length; i++) {
+      if (layout[i] === ':') {
+        var sep = document.createElement('span');
+        sep.className = 'sep';
+        sep.textContent = ':';
+        digitsBox.appendChild(sep);
+      } else {
+        var d = makeDigit(layout[i]);
+        digitsBox.appendChild(d.el);
+        digitEls[layout[i]] = d;
+        digitVals[layout[i]] = '0';
+      }
+    }
+  })();
+
+  function setDigit(i, ch) {
+    if (digitVals[i] === ch) return;
+    digitVals[i] = ch;
+    var d = digitEls[i];
+    d.val.textContent = ch;
+    d.el.classList.remove('jump');
+    // 强制重排以便重复触发动画
+    void d.el.offsetWidth;
+    d.el.classList.add('jump');
+  }
+
+  var startedAt = performance.now();
+  function tickDwell() {
+    var total = Math.floor((performance.now() - startedAt) / 1000);
+    var hh = Math.floor(total / 3600) % 100;
+    var mm = Math.floor(total / 60) % 60;
+    var ss = total % 60;
+    var s = String(hh).padStart(2, '0') + String(mm).padStart(2, '0') + String(ss).padStart(2, '0');
+    for (var i = 0; i < 6; i++) setDigit(i, s[i]);
+  }
+  tickDwell();
+  setInterval(tickDwell, 200);
+
+  /* ---------- IP 城市 ---------- */
+  function withTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () { reject(new Error('timeout')); }, ms);
+      promise.then(
+        function (v) { clearTimeout(timer); resolve(v); },
+        function (e) { clearTimeout(timer); reject(e); }
+      );
+    });
+  }
+
+  function flagOf(code) {
+    if (!code || code.length !== 2) return '';
+    return String.fromCodePoint(
+      0x1F1E6 + code.toUpperCase().charCodeAt(0) - 65,
+      0x1F1E6 + code.toUpperCase().charCodeAt(1) - 65
+    );
+  }
+
+  function normalize(data) {
+    if (!data) return null;
+    if (typeof data.success === 'boolean' && !data.success) return null;
+    var city = data.city || data.region || '';
+    var region = data.region || '';
+    var country = data.country || data.country_name || '';
+    var code = data.country_code || '';
+    if (!city && !country) return null;
+    return { city: city, region: region, country: country, code: code };
+  }
+
+  var SOURCES = [
+    function () { return fetch('https://ipwho.is/').then(function (r) { return r.json(); }); },
+    function () { return fetch('https://ipapi.co/json/').then(function (r) { return r.json(); }); }
+  ];
+
+  function showLocation(info) {
+    var cityEl = document.getElementById('city');
+    cityEl.classList.remove('loading');
+    var parts = [];
+    if (info.city) parts.push(info.city);
+    if (info.region && info.region !== info.city) parts.push(info.region);
+    if (info.country) parts.push(info.country);
+    var text = parts.join(' · ');
+    var flag = flagOf(info.code);
+    cityEl.textContent = (flag ? flag + ' ' : '') + text;
+  }
+
+  function loadLocation() {
+    var cityEl = document.getElementById('city');
+    cityEl.classList.add('loading');
+    cityEl.textContent = '定位中…';
+
+    var chain = Promise.reject(new Error('start'));
+    SOURCES.forEach(function (fn) {
+      chain = chain.catch(function () { return withTimeout(fn(), 6000); })
+        .then(function (data) {
+          var info = normalize(data);
+          if (!info) throw new Error('bad data');
+          return info;
+        });
+    });
+    chain
+      .then(showLocation)
+      .catch(function () {
+        cityEl.classList.remove('loading');
+        cityEl.textContent = '未能获取（请检查网络或广告拦截）';
+      });
+  }
+  loadLocation();
+
+  /* ---------- 重新开始 ---------- */
+  document.getElementById('refresh').addEventListener('click', function () {
+    startedAt = performance.now();
+    digitVals = ['', '', '', '', '', ''];
+    tickDwell();
+    loadLocation();
+  });
+})();
+</script>
+</body>
+</html>

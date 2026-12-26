@@ -1,10 +1,10 @@
-<img src="assets/clock.svg" alt="chip clock" width="210" align="right">
-
 # Hi, I'm jim wang 👋
 
 **ARM / RISC-V 服务器 CPU 高速接口子系统 · 初创团队**。这几年和接下来几年，都会持续在 **PCIe / CXL、UCIe、AMBA CHI** 等领域交付芯片，并承担中后端流程支撑。
 
 工作之外，把规范与协议流程整理成看得懂、跑得起来的东西：中英对照译稿、交互式仿真器、trace 图谱与评注。
+
+🐾 **[实时访客卡片 → 停留时间 · IP 城市 · 日期](https://jimwang2050.github.io/jimwang2050/)**
 
 📌 所有规范译稿均为个人学习用途，技术细节请以 PCI-SIG / CXL Consortium / Arm 发布的英文原版为准。
 
