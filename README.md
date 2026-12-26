@@ -26,52 +26,52 @@
 
 ---
 
-## 🧩 Featured projects
+## <img src="assets/chip.svg" alt="" width="18" height="18"> Featured projects
 
-⚙️ [**PCIe6.2_Spec**](https://github.com/jimwang2050/PCIe6.2_Spec) — **规范译稿** · PCIe 6.2 Base Spec 中英对照，12 章完整，保留原始图表
+<img src="assets/spec.svg" alt="" width="18" height="18"> [**PCIe6.2_Spec**](https://github.com/jimwang2050/PCIe6.2_Spec) — **规范译稿** · PCIe 6.2 Base Spec 中英对照，12 章完整，保留原始图表
 
-💾 [**CXL_3.2_Spec**](https://github.com/jimwang2050/CXL_3.2_Spec) — **规范译稿** · CXL 3.2 规范中英对照，14 章完整，逐章 Markdown + 原图
+<img src="assets/spec.svg" alt="" width="18" height="18"> [**CXL_3.2_Spec**](https://github.com/jimwang2050/CXL_3.2_Spec) — **规范译稿** · CXL 3.2 规范中英对照，14 章完整，逐章 Markdown + 原图
 
-🖥️ [**pcie-sim**](https://github.com/jimwang2050/pcie-sim) ([在线演示](https://jimwang2050.github.io/pcie-sim/)) — **交互式模拟器** · 纯前端 PCIe 教学模拟：LTSSM / PHY / PM / TLP / 排序 + 性能实验室，可单步、回退、观察
+<img src="assets/sim.svg" alt="" width="18" height="18"> [**pcie-sim**](https://github.com/jimwang2050/pcie-sim) ([在线演示](https://jimwang2050.github.io/pcie-sim/)) — **交互式模拟器** · 纯前端 PCIe 教学模拟：LTSSM / PHY / PM / TLP / 排序 + 性能实验室，可单步、回退、观察
 
-📡 [**CXL_Trace**](https://github.com/jimwang2050/CXL_Trace) ([在线演示](https://jimwang2050.github.io/CXL_Trace/)) — **图谱 + 仿真器** · CXL 3.2 trace atlas：13 章图谱 + 15 条事务流，带规则检查与错误注入
+<img src="assets/trace.svg" alt="" width="18" height="18"> [**CXL_Trace**](https://github.com/jimwang2050/CXL_Trace) ([在线演示](https://jimwang2050.github.io/CXL_Trace/)) — **图谱 + 仿真器** · CXL 3.2 trace atlas：13 章图谱 + 15 条事务流，带规则检查与错误注入
 
-🧵 [**CHI-NoC-learning-Notes**](https://github.com/jimwang2050/CHI-NoC-learning-Notes) — **学习笔记** · AMBA CHI / AXI 与 NoC：规范译稿 + 逐章评注 + SoC 互联分析
+<img src="assets/notes.svg" alt="" width="18" height="18"> [**CHI-NoC-learning-Notes**](https://github.com/jimwang2050/CHI-NoC-learning-Notes) — **学习笔记** · AMBA CHI / AXI 与 NoC：规范译稿 + 逐章评注 + SoC 互联分析
 
 ---
 
-## 🔌 PCIe
+## <img src="assets/pcie.svg" alt="" width="18" height="18"> PCIe
 
-⚙️ [**PCIe6.2_Spec**](https://github.com/jimwang2050/PCIe6.2_Spec) — **规范译稿** · PCIe 6.2 Base Spec 中英对照，12 章完整：事务层 / 数据链路层 / 物理层逻辑 / 电源管理 / 系统架构 / 软件初始化与配置 / 电气子块 / SR-IOV / ATS / TDISP / 带外管理
+<img src="assets/spec.svg" alt="" width="18" height="18"> [**PCIe6.2_Spec**](https://github.com/jimwang2050/PCIe6.2_Spec) — **规范译稿** · PCIe 6.2 Base Spec 中英对照，12 章完整：事务层 / 数据链路层 / 物理层逻辑 / 电源管理 / 系统架构 / 软件初始化与配置 / 电气子块 / SR-IOV / ATS / TDISP / 带外管理
 
-🔩 [**PCIe6_Spec_Chinese**](https://github.com/jimwang2050/PCIe6_Spec_Chinese) — **规范译稿** · PCIe 6.2 中英文逐章对照：TLP / DLLP / LTSSM / 电源管理 / 系统架构 / 配置寄存器 / SR-IOV / ATS / TDISP
+<img src="assets/spec.svg" alt="" width="18" height="18"> [**PCIe6_Spec_Chinese**](https://github.com/jimwang2050/PCIe6_Spec_Chinese) — **规范译稿** · PCIe 6.2 中英文逐章对照：TLP / DLLP / LTSSM / 电源管理 / 系统架构 / 配置寄存器 / SR-IOV / ATS / TDISP
 
 <img src="assets/pcie-slot.svg" alt="PCIe slot" width="18" height="18"> [**PCIe_CEM_Spec**](https://github.com/jimwang2050/PCIe_CEM_Spec) — **规范译稿** · PCIe CEM R6.0.1 中文版：辅助信号（REFCLK / PERST# / CLKREQ#）、热插拔、电源与上电时序、电气要求、各速率眼图
 
-🖥️ [**pcie-sim**](https://github.com/jimwang2050/pcie-sim) — **交互式模拟器** · PCIe 关键流程与系统性能模型：LTSSM / PHY / PM / TLP 排序
+<img src="assets/sim.svg" alt="" width="18" height="18"> [**pcie-sim**](https://github.com/jimwang2050/pcie-sim) — **交互式模拟器** · PCIe 关键流程与系统性能模型：LTSSM / PHY / PM / TLP 排序
 
-🧠 [**PCIe6.0_QA**](https://github.com/jimwang2050/PCIe6.0_QA) — **问答笔记** · PCIe 6.0 问题与解答
-
----
-
-## 💾 CXL
-
-💾 [**CXL_3.2_Spec**](https://github.com/jimwang2050/CXL_3.2_Spec) — **规范译稿** · CXL 3.2 规范中英对照翻译
-
-📡 [**CXL_Trace**](https://github.com/jimwang2050/CXL_Trace) — **图谱 + 仿真器** · CXL 3.2 trace atlas 与浏览器内可视化仿真器
+<img src="assets/qa.svg" alt="" width="18" height="18"> [**PCIe6.0_QA**](https://github.com/jimwang2050/PCIe6.0_QA) — **问答笔记** · PCIe 6.0 问题与解答
 
 ---
 
-## 🧵 CHI / AXI / SoC Interconnect
+## <img src="assets/cxl.svg" alt="" width="18" height="18"> CXL
 
-🧵 [**CHI-NoC-learning-Notes**](https://github.com/jimwang2050/CHI-NoC-learning-Notes) — **学习笔记** · AMBA CHI 与 NoC：协议要点、模块分析、一致性机制与 SoC 互联
+<img src="assets/spec.svg" alt="" width="18" height="18"> [**CXL_3.2_Spec**](https://github.com/jimwang2050/CXL_3.2_Spec) — **规范译稿** · CXL 3.2 规范中英对照翻译
+
+<img src="assets/trace.svg" alt="" width="18" height="18"> [**CXL_Trace**](https://github.com/jimwang2050/CXL_Trace) — **图谱 + 仿真器** · CXL 3.2 trace atlas 与浏览器内可视化仿真器
 
 ---
 
-## 📚 Books
+## <img src="assets/fabric.svg" alt="" width="18" height="18"> CHI / AXI / SoC Interconnect
 
-📖 [**MindShare_PCIe_Technology_3.0_CN_EN**](https://github.com/jimwang2050/MindShare_PCIe_Technology_3.0_CN_EN) - 《PCI Express Technology 3.0》全书逐段中英对照翻译，20 章 + 附录 + 术语表
+<img src="assets/notes.svg" alt="" width="18" height="18"> [**CHI-NoC-learning-Notes**](https://github.com/jimwang2050/CHI-NoC-learning-Notes) — **学习笔记** · AMBA CHI 与 NoC：协议要点、模块分析、一致性机制与 SoC 互联
 
-📖 [**MindShare_PCIe_Technology_3.0_EN_VS_CN**](https://github.com/jimwang2050/MindShare_PCIe_Technology_3.0_EN_VS_CN) - 同书的中英对照译本（基于 PCIe 6.2 翻译模板，全书 358 chunks）
+---
 
-📖 [**MindShare_PCIe_Technology_3.0_Mineru**](https://github.com/jimwang2050/MindShare_PCIe_Technology_3.0_Mineru) - 同书按章节拆分的 MinerU 中英对照版本
+## <img src="assets/book.svg" alt="" width="18" height="18"> Books
+
+<img src="assets/book.svg" alt="" width="18" height="18"> [**MindShare_PCIe_Technology_3.0_CN_EN**](https://github.com/jimwang2050/MindShare_PCIe_Technology_3.0_CN_EN) - 《PCI Express Technology 3.0》全书逐段中英对照翻译，20 章 + 附录 + 术语表
+
+<img src="assets/book.svg" alt="" width="18" height="18"> [**MindShare_PCIe_Technology_3.0_EN_VS_CN**](https://github.com/jimwang2050/MindShare_PCIe_Technology_3.0_EN_VS_CN) - 同书的中英对照译本（基于 PCIe 6.2 翻译模板，全书 358 chunks）
+
+<img src="assets/book.svg" alt="" width="18" height="18"> [**MindShare_PCIe_Technology_3.0_Mineru**](https://github.com/jimwang2050/MindShare_PCIe_Technology_3.0_Mineru) - 同书按章节拆分的 MinerU 中英对照版本
