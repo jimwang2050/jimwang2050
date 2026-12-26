@@ -112,8 +112,9 @@
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    gap: 10px;
-    min-height: 100px;
+    gap: 12px;
+    min-height: 108px;
+    padding-bottom: 14px;
   }
   .sep {
     width: 12px;
@@ -143,7 +144,78 @@
       0 10px 16px var(--shadow);
     transform-origin: 50% 92%;
     user-select: none;
+    isolation: isolate;
+    animation: idle 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * -0.55s);
   }
+
+  /* arms / feet / tail */
+  .digit .arm {
+    position: absolute;
+    top: 38px;
+    width: 11px;
+    height: 20px;
+    border-radius: 7px;
+    background: var(--c2);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .28), 0 2px 4px rgba(0, 0, 0, .15);
+    z-index: -1;
+  }
+  .digit .arm.l { left: -7px; transform: rotate(24deg); transform-origin: 80% 20%; }
+  .digit .arm.r { right: -7px; transform: rotate(-24deg); transform-origin: 20% 20%; }
+  .digit .foot {
+    position: absolute;
+    bottom: -8px;
+    width: 19px;
+    height: 12px;
+    border-radius: 50% 50% 45% 45%;
+    background: var(--ear);
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .16);
+    z-index: -1;
+  }
+  .digit .foot.l { left: 9px; }
+  .digit .foot.r { right: 9px; }
+  .digit .tail {
+    position: absolute;
+    right: -10px;
+    bottom: 16px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 4px solid var(--ear);
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    transform: rotate(38deg);
+    z-index: -1;
+  }
+  .digit.frog .tail { display: none; }
+  .digit.duck .tail {
+    width: 15px;
+    height: 9px;
+    border: 0;
+    border-radius: 0 9px 9px 0;
+    background: var(--ear);
+    right: -9px;
+    bottom: 22px;
+    transform: rotate(-18deg);
+  }
+  .digit.bunny .tail {
+    border: 0;
+    width: 14px;
+    height: 14px;
+    background: #fff3f8;
+    box-shadow: inset 0 -2px 0 #ffd9e6, 0 2px 4px rgba(0, 0, 0, .12);
+    right: -8px;
+    bottom: 14px;
+    transform: none;
+  }
+  .digit.cat .tail { bottom: 14px; }
+  .digit.duck .foot {
+    background: #ff9a1f;
+    width: 21px;
+    height: 10px;
+    border-radius: 45% 45% 50% 50%;
+  }
+  .digit.frog .foot { width: 21px; height: 10px; }
   .digit .val {
     position: absolute;
     left: 0;
@@ -229,13 +301,13 @@
     content: "";
     position: absolute;
     top: 2px;
-    width: 9px;
-    height: 1.4px;
+    width: 12px;
+    height: 1.6px;
     border-radius: 1px;
-    background: rgba(70, 40, 15, .45);
+    background: rgba(70, 40, 15, .6);
   }
-  .digit.cat .nose::before { right: 9px; transform: rotate(-8deg); }
-  .digit.cat .nose::after { left: 9px; transform: rotate(8deg); }
+  .digit.cat .nose::before { right: 10px; transform: rotate(-8deg); }
+  .digit.cat .nose::after { left: 10px; transform: rotate(8deg); }
 
   /* bunny: long ears */
   .digit.bunny::before,
@@ -313,12 +385,41 @@
   .digit.panda .nose { background: #1f2328; width: 7px; height: 5px; margin-left: -3.5px; }
   .digit.panda .blush { background: rgba(255, 120, 140, .45); }
 
-  .digit.jump { animation: jump .48s cubic-bezier(.3, 1.5, .5, 1); }
-  @keyframes jump {
-    0%   { transform: translateY(0) scale(1) rotate(0); }
-    38%  { transform: translateY(-13px) scale(1.07) rotate(-4deg); }
-    68%  { transform: translateY(2px) scale(.96) rotate(2deg); }
-    100% { transform: translateY(0) scale(1) rotate(0); }
+  .digit.jump { animation: dance .86s cubic-bezier(.3, 1.35, .5, 1); animation-delay: 0s; }
+  @keyframes idle {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-2px) rotate(1.6deg); }
+  }
+  @keyframes dance {
+    0%   { transform: translateY(0) rotate(0) scale(1); }
+    14%  { transform: translateY(-11px) rotate(-8deg) scale(1.06); }
+    28%  { transform: translateY(-1px) rotate(-3deg) scale(.98); }
+    42%  { transform: translateY(-11px) rotate(8deg) scale(1.06); }
+    56%  { transform: translateY(0) rotate(3deg) scale(.97); }
+    70%  { transform: translateY(-7px) rotate(-4deg) scale(1.04); }
+    85%  { transform: translateY(0) rotate(1deg) scale(1); }
+    100% { transform: translateY(0) rotate(0) scale(1); }
+  }
+  .digit.jump .arm.l { animation: armL .86s ease-in-out; }
+  .digit.jump .arm.r { animation: armR .86s ease-in-out; }
+  .digit.jump .tail { animation: tailWag .86s ease-in-out; }
+  @keyframes armL {
+    0%, 100% { transform: rotate(24deg); }
+    25% { transform: rotate(-42deg); }
+    50% { transform: rotate(10deg); }
+    75% { transform: rotate(-30deg); }
+  }
+  @keyframes armR {
+    0%, 100% { transform: rotate(-24deg); }
+    25% { transform: rotate(42deg); }
+    50% { transform: rotate(-10deg); }
+    75% { transform: rotate(30deg); }
+  }
+  @keyframes tailWag {
+    0%, 100% { transform: rotate(38deg); }
+    25% { transform: rotate(10deg); }
+    50% { transform: rotate(62deg); }
+    75% { transform: rotate(22deg); }
   }
   @keyframes blink {
     0%, 92%, 100% { transform: scaleY(1); }
@@ -336,7 +437,44 @@
     box-shadow: inset 0 2px 0 rgba(255, 255, 255, .42), 0 3px 0 #e07a1f;
     transform-origin: 50% 95%;
     flex: none;
+    isolation: isolate;
+    animation: idle 3s ease-in-out infinite;
   }
+  .mascot .arm {
+    position: absolute;
+    top: 12px;
+    width: 7px;
+    height: 11px;
+    border-radius: 5px;
+    background: #e07a1f;
+    z-index: -1;
+  }
+  .mascot .arm.l { left: -5px; transform: rotate(24deg); transform-origin: 80% 20%; }
+  .mascot .arm.r { right: -5px; transform: rotate(-24deg); transform-origin: 20% 20%; }
+  .mascot .tail {
+    position: absolute;
+    right: -9px;
+    bottom: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 3px solid #e07a1f;
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    transform: rotate(38deg);
+    z-index: -1;
+  }
+  .mascot .foot {
+    position: absolute;
+    bottom: -4px;
+    width: 9px;
+    height: 6px;
+    border-radius: 50% 50% 45% 45%;
+    background: #e07a1f;
+    z-index: -1;
+  }
+  .mascot .foot.l { left: 5px; }
+  .mascot .foot.r { right: 5px; }
   .mascot::before,
   .mascot::after {
     content: "";
@@ -371,16 +509,23 @@
     border-radius: 50%;
     background: #e8475f;
   }
-  .mascot.jump { animation: hop .5s cubic-bezier(.3, 1.5, .5, 1); }
-  @keyframes hop {
-    0% { transform: translateY(0) rotate(0); }
-    40% { transform: translateY(-9px) rotate(-6deg); }
-    70% { transform: translateY(1px) rotate(3deg); }
+  .mascot.jump { animation: mascotDance .86s cubic-bezier(.3, 1.35, .5, 1); animation-delay: 0s; }
+  .mascot.jump .arm.l { animation: armL .86s ease-in-out; }
+  .mascot.jump .arm.r { animation: armR .86s ease-in-out; }
+  .mascot.jump .tail { animation: tailWag .86s ease-in-out; }
+  @keyframes mascotDance {
+    0%   { transform: translateY(0) rotate(0); }
+    18%  { transform: translateY(-9px) rotate(-10deg); }
+    36%  { transform: translateY(0) rotate(-2deg); }
+    54%  { transform: translateY(-8px) rotate(10deg); }
+    72%  { transform: translateY(0) rotate(2deg); }
+    86%  { transform: translateY(-3px) rotate(-3deg); }
     100% { transform: translateY(0) rotate(0); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .digit.jump, .mascot.jump { animation: none; }
+    .digit, .mascot, .digit.jump, .mascot.jump { animation: none; }
+    .digit.jump .arm, .digit.jump .tail, .mascot.jump .arm, .mascot.jump .tail { animation: none; }
     .digit .eye, .mascot .eye { animation: none; }
   }
 
@@ -412,8 +557,19 @@
   @media (max-width: 640px) {
     .card { padding: 18px 14px 14px; }
     .meta { grid-template-columns: 1fr; gap: 10px; }
-    .digits { gap: 5px; min-height: 76px; }
+    .digits { gap: 6px; min-height: 86px; padding-bottom: 10px; }
     .digit { width: 44px; height: 56px; border-radius: 12px; }
+    .digit .arm { width: 8px; height: 14px; top: 28px; }
+    .digit .arm.l { left: -5px; }
+    .digit .arm.r { right: -5px; }
+    .digit .foot { width: 14px; height: 9px; bottom: -6px; }
+    .digit .foot.l { left: 6px; }
+    .digit .foot.r { right: 6px; }
+    .digit .tail { width: 14px; height: 14px; border-width: 3px; right: -7px; bottom: 10px; }
+    .digit.bunny .tail { width: 10px; height: 10px; right: -6px; bottom: 9px; }
+    .digit.duck .tail { width: 10px; height: 7px; right: -6px; bottom: 15px; }
+    .digit.duck .foot { width: 15px; height: 7px; }
+    .digit.frog .foot { width: 15px; height: 7px; }
     .digit .val { top: 21px; font-size: 24px; }
     .digit .eye { top: 7px; width: 4px; height: 6px; }
     .digit .eye.l { left: 10px; }
@@ -452,6 +608,9 @@
   <div class="dwell">
     <div class="dwell-label">
       <span class="mascot" aria-hidden="true">
+        <span class="arm l"></span><span class="arm r"></span>
+        <span class="foot l"></span><span class="foot r"></span>
+        <span class="tail"></span>
         <span class="eye l"></span><span class="eye r"></span><span class="nose"></span>
       </span>
       <small>停留时间 · DWELL TIME</small>
@@ -471,12 +630,12 @@
 
   /* 六只不同的小动物：橘猫 / 兔兔 / 青蛙 / 小鸭 / 小熊 / 熊猫 */
   var ANIMALS = [
-    { name: 'cat',   c1: '#ffb65c', c2: '#e07a1f', ear: '#e07a1f' },
-    { name: 'bunny', c1: '#ff9dbb', c2: '#d75883', ear: '#d75883' },
-    { name: 'frog',  c1: '#7bd88f', c2: '#359a52', ear: '#359a52' },
-    { name: 'duck',  c1: '#ffd75e', c2: '#c99512', ear: '#c99512' },
-    { name: 'bear',  c1: '#b98a63', c2: '#7a4b2a', ear: '#7a4b2a' },
-    { name: 'panda', c1: '#ffffff', c2: '#dfe4ec', ear: '#262b33' }
+    { name: 'cat',   zh: '橘猫', c1: '#ffb65c', c2: '#e07a1f', ear: '#e07a1f' },
+    { name: 'bunny', zh: '兔兔', c1: '#ff9dbb', c2: '#d75883', ear: '#d75883' },
+    { name: 'frog',  zh: '青蛙', c1: '#7bd88f', c2: '#359a52', ear: '#359a52' },
+    { name: 'duck',  zh: '小鸭', c1: '#ffd75e', c2: '#c99512', ear: '#c99512' },
+    { name: 'bear',  zh: '小熊', c1: '#b98a63', c2: '#7a4b2a', ear: '#7a4b2a' },
+    { name: 'panda', zh: '熊猫', c1: '#ffffff', c2: '#dfe4ec', ear: '#262b33' }
   ];
 
   /* ---------- 日期 ---------- */
@@ -502,11 +661,17 @@
     el.style.setProperty('--c1', a.c1);
     el.style.setProperty('--c2', a.c2);
     el.style.setProperty('--ear', a.ear);
-    el.title = a.name;
+    el.style.setProperty('--i', index);
+    el.title = a.zh;
 
     function span(cls) { var s = document.createElement('span'); s.className = cls; return s; }
 
     el.appendChild(span('shine'));
+    el.appendChild(span('arm l'));
+    el.appendChild(span('arm r'));
+    el.appendChild(span('foot l'));
+    el.appendChild(span('foot r'));
+    el.appendChild(span('tail'));
     el.appendChild(span('eye l'));
     el.appendChild(span('eye r'));
     el.appendChild(span('blush l'));
