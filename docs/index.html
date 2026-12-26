@@ -39,11 +39,24 @@
     -webkit-font-smoothing: antialiased;
   }
   .card {
-    width: min(680px, 100%);
+    position: relative;
+    width: min(700px, 100%);
     border: 2px dashed var(--line);
     border-radius: 18px;
     padding: 24px 26px 18px;
+    overflow: hidden;
   }
+  /* subtle paw prints on the card background */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%238b949e'%3E%3Cellipse cx='28' cy='48' rx='11' ry='9'/%3E%3Ccircle cx='16' cy='36' r='5'/%3E%3Ccircle cx='27' cy='31' r='5'/%3E%3Ccircle cx='39' cy='34' r='5'/%3E%3Ccircle cx='44' cy='44' r='4.5'/%3E%3Cellipse cx='76' cy='84' rx='10' ry='8' transform='rotate(18 76 84)'/%3E%3Ccircle cx='65' cy='72' r='4.5'/%3E%3Ccircle cx='76' cy='68' r='4.5'/%3E%3Ccircle cx='87' cy='71' r='4.5'/%3E%3Ccircle cx='91' cy='80' r='4'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 110px 110px;
+  }
+  .card > * { position: relative; }
   h1 {
     margin: 0 0 18px;
     font-size: 19px;
@@ -80,49 +93,49 @@
     word-break: break-word;
   }
   .item .v.loading { color: var(--muted); font-weight: 500; }
+
   .dwell {
-    margin: 4px 0 16px;
+    margin: 4px 0 14px;
     text-align: center;
   }
-  .dwell small {
-    display: block;
+  .dwell-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 18px;
     color: var(--muted);
     font-size: 12px;
     letter-spacing: 1.4px;
-    margin-bottom: 16px;
   }
   .digits {
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    gap: 8px;
-    min-height: 96px;
+    gap: 10px;
+    min-height: 100px;
   }
   .sep {
-    width: 14px;
+    width: 12px;
     height: 78px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 36px;
+    font-size: 32px;
     font-weight: 800;
     color: var(--muted);
-    opacity: .65;
+    opacity: .6;
     user-select: none;
   }
+
+  /* ---------- animal digit tiles ---------- */
   .digit {
     position: relative;
     width: 64px;
     height: 78px;
     border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 42px;
-    font-weight: 800;
-    color: #fff;
-    text-shadow: 0 2px 0 rgba(0, 0, 0, .18);
     background: linear-gradient(180deg, var(--c1), var(--c2));
+    color: #fff;
     box-shadow:
       inset 0 3px 0 rgba(255, 255, 255, .42),
       inset 0 -5px 0 rgba(0, 0, 0, .16),
@@ -131,6 +144,70 @@
     transform-origin: 50% 92%;
     user-select: none;
   }
+  .digit .val {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 28px;
+    text-align: center;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 800;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, .16);
+  }
+  .digit .shine {
+    position: absolute;
+    top: 6px;
+    left: 9px;
+    width: 17px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .4);
+    transform: rotate(-18deg);
+  }
+  .digit .eye {
+    position: absolute;
+    top: 10px;
+    width: 6px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2a1c12;
+    animation: blink 4.6s infinite;
+  }
+  .digit .eye.l { left: 15px; }
+  .digit .eye.r { right: 15px; }
+  .digit .eye::after {
+    content: "";
+    position: absolute;
+    top: 1.5px;
+    left: 1.5px;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .85);
+  }
+  .digit .nose {
+    position: absolute;
+    top: 21px;
+    left: 50%;
+    width: 6px;
+    height: 5px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: #e8475f;
+  }
+  .digit .blush {
+    position: absolute;
+    top: 34px;
+    width: 8px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 110, 130, .5);
+  }
+  .digit .blush.l { left: 5px; }
+  .digit .blush.r { right: 5px; }
+
+  /* ears (default: cat triangles) */
   .digit::before,
   .digit::after {
     content: "";
@@ -141,25 +218,101 @@
     border-left: 11px solid transparent;
     border-right: 11px solid transparent;
     border-bottom: 17px solid var(--ear);
-    filter: drop-shadow(0 -2px 0 rgba(0, 0, 0, .1));
+    filter: drop-shadow(0 -2px 0 rgba(0, 0, 0, .08));
   }
   .digit::before { left: 7px; transform: rotate(-14deg); }
   .digit::after { right: 7px; transform: rotate(14deg); }
-  .digit .shine {
+
+  /* cat whiskers */
+  .digit.cat .nose::before,
+  .digit.cat .nose::after {
+    content: "";
     position: absolute;
-    top: 7px;
-    left: 10px;
-    width: 18px;
-    height: 8px;
+    top: 2px;
+    width: 9px;
+    height: 1.4px;
+    border-radius: 1px;
+    background: rgba(70, 40, 15, .45);
+  }
+  .digit.cat .nose::before { right: 9px; transform: rotate(-8deg); }
+  .digit.cat .nose::after { left: 9px; transform: rotate(8deg); }
+
+  /* bunny: long ears */
+  .digit.bunny::before,
+  .digit.bunny::after {
+    width: 13px;
+    height: 26px;
+    border: 0;
     border-radius: 50%;
-    background: rgba(255, 255, 255, .38);
-    transform: rotate(-18deg);
+    background: var(--ear);
+    box-shadow: inset 0 0 0 3px #ffd3e0;
+    top: -22px;
   }
-  .digit .val {
-    position: relative;
-    top: 1px;
-    line-height: 1;
+  .digit.bunny::before { left: 10px; transform: rotate(-8deg); }
+  .digit.bunny::after { right: 10px; transform: rotate(8deg); }
+
+  /* frog: eye bumps on top */
+  .digit.frog::before,
+  .digit.frog::after {
+    width: 19px;
+    height: 19px;
+    border: 0;
+    border-radius: 50%;
+    top: -11px;
+    background: radial-gradient(circle at 50% 58%, #1f2328 0 30%, #6fcf7f 31%);
   }
+  .digit.frog::before { left: 5px; transform: none; }
+  .digit.frog::after { right: 5px; transform: none; }
+  .digit.frog .eye { display: none; }
+  .digit.frog .nose { background: #2f7d43; }
+
+  /* duck: no ears, orange beak */
+  .digit.duck::before,
+  .digit.duck::after { display: none; }
+  .digit.duck .nose {
+    width: 15px;
+    height: 8px;
+    margin-left: -7.5px;
+    border-radius: 50% / 60%;
+    background: #ff9a1f;
+    top: 20px;
+  }
+  .digit.duck .val { top: 31px; font-size: 32px; }
+
+  /* bear: round ears */
+  .digit.bear::before,
+  .digit.bear::after {
+    width: 19px;
+    height: 19px;
+    border: 0;
+    border-radius: 50%;
+    top: -10px;
+    background: radial-gradient(circle at 50% 56%, #e2b488 0 36%, var(--ear) 37%);
+  }
+  .digit.bear::before { left: 4px; transform: none; }
+  .digit.bear::after { right: 4px; transform: none; }
+  .digit.bear .nose { background: #5b3a20; width: 7px; height: 5px; margin-left: -3.5px; }
+
+  /* panda: white tile, dark ears & eye patches */
+  .digit.panda { color: #1f2328; }
+  .digit.panda .val { text-shadow: none; }
+  .digit.panda::before,
+  .digit.panda::after {
+    width: 20px;
+    height: 20px;
+    border: 0;
+    border-radius: 50%;
+    top: -10px;
+    background: #262b33;
+  }
+  .digit.panda::before { left: 4px; transform: none; }
+  .digit.panda::after { right: 4px; transform: none; }
+  .digit.panda .eye { width: 13px; height: 15px; top: 8px; }
+  .digit.panda .eye.l { left: 10px; }
+  .digit.panda .eye.r { right: 10px; }
+  .digit.panda .nose { background: #1f2328; width: 7px; height: 5px; margin-left: -3.5px; }
+  .digit.panda .blush { background: rgba(255, 120, 140, .45); }
+
   .digit.jump { animation: jump .48s cubic-bezier(.3, 1.5, .5, 1); }
   @keyframes jump {
     0%   { transform: translateY(0) scale(1) rotate(0); }
@@ -167,9 +320,70 @@
     68%  { transform: translateY(2px) scale(.96) rotate(2deg); }
     100% { transform: translateY(0) scale(1) rotate(0); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .digit.jump { animation: none; }
+  @keyframes blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95%, 97% { transform: scaleY(.12); }
   }
+
+  /* little cat mascot next to the label */
+  .mascot {
+    position: relative;
+    display: inline-block;
+    width: 30px;
+    height: 25px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ffb65c, #e07a1f);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .42), 0 3px 0 #e07a1f;
+    transform-origin: 50% 95%;
+    flex: none;
+  }
+  .mascot::before,
+  .mascot::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 11px solid #e07a1f;
+  }
+  .mascot::before { left: 2px; transform: rotate(-14deg); }
+  .mascot::after { right: 2px; transform: rotate(14deg); }
+  .mascot .eye {
+    position: absolute;
+    top: 8px;
+    width: 4px;
+    height: 5px;
+    border-radius: 50%;
+    background: #2a1c12;
+    animation: blink 4.6s infinite;
+  }
+  .mascot .eye.l { left: 7px; }
+  .mascot .eye.r { right: 7px; }
+  .mascot .nose {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    width: 5px;
+    height: 4px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: #e8475f;
+  }
+  .mascot.jump { animation: hop .5s cubic-bezier(.3, 1.5, .5, 1); }
+  @keyframes hop {
+    0% { transform: translateY(0) rotate(0); }
+    40% { transform: translateY(-9px) rotate(-6deg); }
+    70% { transform: translateY(1px) rotate(3deg); }
+    100% { transform: translateY(0) rotate(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .digit.jump, .mascot.jump { animation: none; }
+    .digit .eye, .mascot .eye { animation: none; }
+  }
+
   .footer {
     display: flex;
     align-items: center;
@@ -194,14 +408,28 @@
     cursor: pointer;
   }
   button:hover { filter: brightness(1.08); }
+
   @media (max-width: 640px) {
     .card { padding: 18px 14px 14px; }
     .meta { grid-template-columns: 1fr; gap: 10px; }
-    .digit { width: 44px; height: 56px; font-size: 30px; border-radius: 12px; }
-    .digit::before, .digit::after { top: -10px; border-left-width: 8px; border-right-width: 8px; border-bottom-width: 13px; }
-    .digit::before { left: 5px; }
-    .digit::after { right: 5px; }
-    .digits { gap: 5px; min-height: 74px; }
+    .digits { gap: 5px; min-height: 76px; }
+    .digit { width: 44px; height: 56px; border-radius: 12px; }
+    .digit .val { top: 21px; font-size: 24px; }
+    .digit .eye { top: 7px; width: 4px; height: 6px; }
+    .digit .eye.l { left: 10px; }
+    .digit .eye.r { right: 10px; }
+    .digit .nose { top: 15px; }
+    .digit .blush { top: 24px; width: 6px; height: 4px; }
+    .digit::before, .digit::after { top: -9px; border-left-width: 8px; border-right-width: 8px; border-bottom-width: 12px; }
+    .digit.bunny::before, .digit.bunny::after { width: 9px; height: 18px; top: -16px; }
+    .digit.bunny::before { left: 7px; }
+    .digit.bunny::after { right: 7px; }
+    .digit.frog::before, .digit.frog::after { width: 14px; height: 14px; top: -8px; }
+    .digit.bear::before, .digit.bear::after,
+    .digit.panda::before, .digit.panda::after { width: 14px; height: 14px; top: -7px; }
+    .digit.panda .eye { width: 9px; height: 11px; top: 6px; }
+    .digit.panda .eye.l { left: 7px; }
+    .digit.panda .eye.r { right: 7px; }
     .sep { width: 10px; height: 56px; font-size: 26px; }
   }
 </style>
@@ -222,12 +450,17 @@
   </div>
 
   <div class="dwell">
-    <small>🐾 停留时间 · DWELL TIME</small>
+    <div class="dwell-label">
+      <span class="mascot" aria-hidden="true">
+        <span class="eye l"></span><span class="eye r"></span><span class="nose"></span>
+      </span>
+      <small>停留时间 · DWELL TIME</small>
+    </div>
     <div class="digits" id="digits" aria-label="停留时间"></div>
   </div>
 
   <div class="footer">
-    <span class="grow">城市由公开 IP 接口解析，仅作展示、不保存；刷新页面后停留时间重新开始计时。</span>
+    <span class="grow">🐾 城市由公开 IP 接口解析，仅作展示、不保存；刷新页面后停留时间重新开始计时。</span>
     <button type="button" id="refresh">↻ 重新开始</button>
   </div>
 </main>
@@ -236,13 +469,14 @@
 (function () {
   'use strict';
 
+  /* 六只不同的小动物：橘猫 / 兔兔 / 青蛙 / 小鸭 / 小熊 / 熊猫 */
   var ANIMALS = [
-    { c1: '#ffb65c', c2: '#e07a1f', ear: '#e07a1f' }, // 橘猫
-    { c1: '#ff9dbb', c2: '#d75883', ear: '#d75883' }, // 兔兔
-    { c1: '#7bd88f', c2: '#359a52', ear: '#359a52' }, // 青蛙
-    { c1: '#ffd75e', c2: '#c99512', ear: '#c99512' }, // 小鸭
-    { c1: '#b98a63', c2: '#7a4b2a', ear: '#7a4b2a' }, // 小熊
-    { c1: '#a993ff', c2: '#6a4be0', ear: '#6a4be0' }  // 熊猫紫
+    { name: 'cat',   c1: '#ffb65c', c2: '#e07a1f', ear: '#e07a1f' },
+    { name: 'bunny', c1: '#ff9dbb', c2: '#d75883', ear: '#d75883' },
+    { name: 'frog',  c1: '#7bd88f', c2: '#359a52', ear: '#359a52' },
+    { name: 'duck',  c1: '#ffd75e', c2: '#c99512', ear: '#c99512' },
+    { name: 'bear',  c1: '#b98a63', c2: '#7a4b2a', ear: '#7a4b2a' },
+    { name: 'panda', c1: '#ffffff', c2: '#dfe4ec', ear: '#262b33' }
   ];
 
   /* ---------- 日期 ---------- */
@@ -259,20 +493,28 @@
   var digitEls = [];
   var digitVals = [];
   var digitsBox = document.getElementById('digits');
+  var mascotEl = document.querySelector('.mascot');
 
   function makeDigit(index) {
     var a = ANIMALS[index % ANIMALS.length];
     var el = document.createElement('span');
-    el.className = 'digit';
+    el.className = 'digit ' + a.name;
     el.style.setProperty('--c1', a.c1);
     el.style.setProperty('--c2', a.c2);
     el.style.setProperty('--ear', a.ear);
-    var shine = document.createElement('span');
-    shine.className = 'shine';
-    var val = document.createElement('span');
-    val.className = 'val';
+    el.title = a.name;
+
+    function span(cls) { var s = document.createElement('span'); s.className = cls; return s; }
+
+    el.appendChild(span('shine'));
+    el.appendChild(span('eye l'));
+    el.appendChild(span('eye r'));
+    el.appendChild(span('blush l'));
+    el.appendChild(span('blush r'));
+    var nose = span('nose');
+    el.appendChild(nose);
+    var val = span('val');
     val.textContent = '0';
-    el.appendChild(shine);
     el.appendChild(val);
     return { el: el, val: val };
   }
@@ -306,8 +548,16 @@
   }
 
   var startedAt = performance.now();
+  var lastSecond = -1;
+
   function tickDwell() {
     var total = Math.floor((performance.now() - startedAt) / 1000);
+    if (total !== lastSecond) {
+      lastSecond = total;
+      mascotEl.classList.remove('jump');
+      void mascotEl.offsetWidth;
+      mascotEl.classList.add('jump');
+    }
     var hh = Math.floor(total / 3600) % 100;
     var mm = Math.floor(total / 60) % 60;
     var ss = total % 60;
@@ -390,6 +640,7 @@
   /* ---------- 重新开始 ---------- */
   document.getElementById('refresh').addEventListener('click', function () {
     startedAt = performance.now();
+    lastSecond = -1;
     digitVals = ['', '', '', '', '', ''];
     tickDwell();
     loadLocation();
