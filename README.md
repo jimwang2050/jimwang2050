@@ -20,6 +20,8 @@
 
 🔍 [**CXL_Trace**](https://github.com/jimwang2050/CXL_Trace) ([在线演示](https://jimwang2050.github.io/CXL_Trace/)) - CXL 3.2 trace atlas & 交互式仿真器：13 章图谱 + 15 条事务流，带规则检查与错误注入
 
+🧭 [**CXL_Trace_Studio**](https://github.com/jimwang2050/CXL_Trace) ([在线体验](https://jimwang2050.github.io/CXL_Trace/CXL_Trace_Studio.html)) - CXL 3.2 交互式 Trace Studio：场景树、时间轴、事件表、Inspector 与规则检查，面向协议学习、RTL 调试和性能分析
+
 🏗️ [**CHI-NoC-learning-Notes**](https://github.com/jimwang2050/CHI-NoC-learning-Notes) - AMBA CHI / AXI 与 NoC 学习笔记，包含规范中文译稿、逐章评注版和 SoC 互联分析
 
 ---
