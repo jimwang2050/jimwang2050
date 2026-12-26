@@ -158,6 +158,63 @@
     from { transform: rotate(-16deg) scaleY(.72); }
     to { transform: rotate(8deg) scaleY(1.04); }
   }
+
+  /* falling item that bonks a digit */
+  .drop {
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    animation: dropFall .34s cubic-bezier(.45, 0, .85, .55) forwards;
+  }
+  .drop svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .drop path,
+  .drop circle,
+  .drop ellipse,
+  .drop rect {
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  .drop .thin { stroke-width: 1.7; }
+  .drop .solid { fill: currentColor; stroke: none; }
+  @keyframes dropFall {
+    0% { transform: translateY(-92px) rotate(-18deg); opacity: 0; }
+    14% { opacity: 1; }
+    82% { transform: translateY(0) rotate(6deg); opacity: 1; }
+    100% { transform: translateY(-2px) rotate(4deg); opacity: 0; }
+  }
+  .impact {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .impact svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .impact path {
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    fill: none;
+  }
+  .impact.play { animation: impactPop .42s ease-out forwards; }
+  @keyframes impactPop {
+    0% { opacity: 0; transform: scale(.4) rotate(0); }
+    30% { opacity: 1; transform: scale(1.05) rotate(10deg); }
+    100% { opacity: 0; transform: scale(1.4) rotate(24deg); }
+  }
+  .digit.hit > svg { animation: hitSquash .42s cubic-bezier(.3, 1.5, .5, 1); transform-origin: 50% 88%; }
+  @keyframes hitSquash {
+    0% { transform: scale(1, 1) translateY(0); }
+    30% { transform: scale(1.14, .8) translateY(6px); }
+    58% { transform: scale(.94, 1.08) translateY(-5px); }
+    80% { transform: scale(1.03, .97) translateY(1px); }
+    100% { transform: scale(1, 1) translateY(0); }
+  }
   .dwell-label {
     display: flex;
     align-items: center;
@@ -368,6 +425,7 @@
     .mascot.jump .tail { animation: none; }
     .animal .eye { animation: none; }
     .flyer, .flyer svg, .flyer .fly-wing { animation: none; }
+    .drop, .impact, .digit.hit > svg { animation: none; }
   }
 
   .footer {
@@ -805,6 +863,69 @@
     }
   }
 
+  /* ---------- 物件下落砸中数字 ---------- */
+  var FALL_LEAD = 380;
+  var lastDropBoundary = -1;
+
+  function timeStr(total) {
+    var hh = Math.floor(total / 3600) % 100;
+    var mm = Math.floor(total / 60) % 60;
+    var ss = total % 60;
+    return String(hh).padStart(2, '0') + String(mm).padStart(2, '0') + String(ss).padStart(2, '0');
+  }
+
+  function spawnDrop(idx, variant, fallMs) {
+    var dwell = document.querySelector('.dwell');
+    if (!dwell) return;
+    var dwellRect = dwell.getBoundingClientRect();
+    var dRect = digitEls[idx].el.getBoundingClientRect();
+    var size = 34;
+    var el = document.createElement('div');
+    el.className = 'drop';
+    el.style.color = variant.color;
+    el.style.left = (dRect.left - dwellRect.left + dRect.width / 2 - size / 2) + 'px';
+    el.style.top = (dRect.top - dwellRect.top - 2) + 'px';
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.animationDuration = Math.max(140, fallMs) + 'ms';
+    el.innerHTML = '<svg viewBox="28 32 26 26" aria-hidden="true">' +
+      FLY_ITEMS[variant.item].svg + '</svg>';
+    dwell.appendChild(el);
+    el.addEventListener('animationend', function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    });
+    setTimeout(function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, fallMs + 900);
+  }
+
+  function impact(idx, variant) {
+    var d = digitEls[idx];
+    var dwell = document.querySelector('.dwell');
+    if (!d || !dwell) return;
+    var dwellRect = dwell.getBoundingClientRect();
+    var dRect = d.el.getBoundingClientRect();
+    var el = document.createElement('div');
+    el.className = 'impact';
+    el.style.color = variant.color;
+    el.style.left = (dRect.left - dwellRect.left + dRect.width / 2 - 28) + 'px';
+    el.style.top = (dRect.top - dwellRect.top + dRect.height / 2 - 28) + 'px';
+    el.innerHTML = '<svg viewBox="0 0 56 56" aria-hidden="true">' +
+      '<path d="M28 5 V15 M28 51 V41 M5 28 H15 M51 28 H41 M11.5 11.5 L18.5 18.5 M44.5 44.5 L37.5 37.5 M44.5 11.5 L37.5 18.5 M11.5 44.5 L18.5 37.5"/>' +
+      '</svg>';
+    dwell.appendChild(el);
+    void el.offsetWidth;
+    el.classList.add('play');
+    setTimeout(function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 620);
+
+    d.el.classList.remove('hit');
+    void d.el.offsetWidth;
+    d.el.classList.add('hit');
+    setTimeout(function () { d.el.classList.remove('hit'); }, 480);
+  }
+
   /* ---------- 日期 ---------- */
   var WEEK = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
   function renderDate() {
@@ -864,7 +985,8 @@
   var lastSecond = -1;
 
   function tickDwell() {
-    var total = Math.floor((performance.now() - startedAt) / 1000);
+    var ms = performance.now() - startedAt;
+    var total = Math.floor(ms / 1000);
     if (total !== lastSecond) {
       var prev = lastSecond;
       lastSecond = total;
@@ -881,11 +1003,36 @@
         spawnFlyby(variant, { count: count });
       }
     }
-    var hh = Math.floor(total / 3600) % 100;
-    var mm = Math.floor(total / 60) % 60;
-    var ss = total % 60;
-    var s = String(hh).padStart(2, '0') + String(mm).padStart(2, '0') + String(ss).padStart(2, '0');
+    var s = timeStr(total);
     for (var i = 0; i < 6; i++) setDigit(i, s[i]);
+
+    /* 在下一秒边界前投放物件，落地瞬间砸中所要变化的数字 */
+    if (!reduceMotion) {
+      var cur = total;
+      var nextB = (cur + 1) * 1000;
+      var remain = nextB - ms;
+      if (remain <= FALL_LEAD && lastDropBoundary !== nextB) {
+        lastDropBoundary = nextB;
+        var nowStr = timeStr(cur);
+        var nextStr = timeStr(cur + 1);
+        var flyVariant = FLY_VARIANTS[Math.floor(cur / 60) % FLY_VARIANTS.length];
+        var hits = [];
+        for (var k = 0; k < 6; k++) {
+          if (nowStr[k] !== nextStr[k]) {
+            hits.push(k);
+            spawnDrop(k, flyVariant, remain);
+          }
+        }
+        if (hits.length) {
+          (function (targets, varnt, wait) {
+            setTimeout(function () {
+              for (var j = 0; j < targets.length; j++) impact(targets[j], varnt);
+              tickDwell();
+            }, Math.max(0, wait));
+          })(hits, flyVariant, remain);
+        }
+      }
+    }
   }
   tickDwell();
   setInterval(tickDwell, 200);
@@ -966,6 +1113,7 @@
   document.getElementById('refresh').addEventListener('click', function () {
     startedAt = performance.now();
     lastSecond = -1;
+    lastDropBoundary = -1;
     for (var i = 0; i < 6; i++) digitEls[i].el.dataset.ch = '';
     tickDwell();
     spawnFlyby(0, { count: 2 });
