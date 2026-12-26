@@ -46,7 +46,7 @@
 
 🔩 [**PCIe6_Spec_Chinese**](https://github.com/jimwang2050/PCIe6_Spec_Chinese) — **规范译稿** · PCIe 6.2 中英文逐章对照：TLP / DLLP / LTSSM / 电源管理 / 系统架构 / 配置寄存器 / SR-IOV / ATS / TDISP
 
-🔌 [**PCIe_CEM_Spec**](https://github.com/jimwang2050/PCIe_CEM_Spec) — **规范译稿** · PCIe CEM R6.0.1 中文版：辅助信号（REFCLK / PERST# / CLKREQ#）、热插拔、电源与上电时序、电气要求、各速率眼图
+<img src="assets/pcie-slot.svg" alt="PCIe slot" width="18" height="18"> [**PCIe_CEM_Spec**](https://github.com/jimwang2050/PCIe_CEM_Spec) — **规范译稿** · PCIe CEM R6.0.1 中文版：辅助信号（REFCLK / PERST# / CLKREQ#）、热插拔、电源与上电时序、电气要求、各速率眼图
 
 🖥️ [**pcie-sim**](https://github.com/jimwang2050/pcie-sim) — **交互式模拟器** · PCIe 关键流程与系统性能模型：LTSSM / PHY / PM / TLP 排序
 
